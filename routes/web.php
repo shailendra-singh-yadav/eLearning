@@ -19,7 +19,7 @@ Route::get('admin/', function () {
 });
 
 
-Route::post('logout', 'Auth\LoginController@logout')->name('logout');
+//Route::post('logout', 'Auth\LoginController@logout')->name('logout');
 
 
 Route::group(['prefix'=>'admin'],function(){
@@ -28,6 +28,20 @@ Route::group(['prefix'=>'admin'],function(){
 
 //Auth::routes();
 Route::group(['prefix'=>'admin','middleware' => []],function(){
-
-  Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+	 
+    Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+	
+	Route::group(['prefix' => 'user',  'middleware' => ['auth']], function(){
+		Route::get('/list', [App\Http\Controllers\UserController::class, 'index'])->name('user-list');
+		Route::get('/create', [App\Http\Controllers\UserController::class, 'create'])->name('user-create');
+	});
+	
+	Route::group(['middleware' => ['auth']], function() {
+		Route::resource('user', App\Http\Controllers\UserController::class);
+	});
+	
+	Route::group(['middleware' => ['auth']], function() {
+		Route::resource('roles', App\Http\Controllers\RoleController::class);
+	});
+	
 });

@@ -182,9 +182,9 @@
 
 						<ul class="sub-menu collapse" id="CollapseNavOne" data-parent="#CollapseNav">
 
-							<li class="nav-item"><a class="nav-link" href="users.html">Users</a></li>
+							<li class="nav-item"><a class="nav-link" href="{{ route('user.index') }}">Users</a></li>
 
-							<li class="nav-item"><a class="nav-link" href="users-role.html">Role</a></li>
+							<li class="nav-item"><a class="nav-link" href="{{ route('roles.index') }}">Role</a></li>
 
 							<li class="nav-item"><a class="nav-link" href="users-permission.html">Permission</a></li>
 
