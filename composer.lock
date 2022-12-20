@@ -1338,6 +1338,7 @@
             "time": "2022-12-05T15:09:21+00:00"
         },
         {
+<<<<<<< HEAD
             "name": "laravelcollective/html",
             "version": "v6.3.0",
             "source": {
@@ -1419,6 +1420,17 @@
             },
             "dist": {
                 "type": "zip",
+=======
+            "name": "league/commonmark",
+            "version": "2.3.8",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/thephpleague/commonmark.git",
+                "reference": "c493585c130544c4e91d2e0e131e6d35cb0cbc47"
+            },
+            "dist": {
+                "type": "zip",
+>>>>>>> cff316baf55162a292b8f5c1caaa65abc3729be8
                 "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/c493585c130544c4e91d2e0e131e6d35cb0cbc47",
                 "reference": "c493585c130544c4e91d2e0e131e6d35cb0cbc47",
                 "shasum": ""
@@ -2966,6 +2978,7 @@
                 }
             ],
             "time": "2022-12-19T22:30:49+00:00"
+<<<<<<< HEAD
         },
         {
             "name": "spatie/laravel-permission",
@@ -3048,6 +3061,8 @@
                 }
             ],
             "time": "2022-11-23T07:01:37+00:00"
+=======
+>>>>>>> cff316baf55162a292b8f5c1caaa65abc3729be8
         },
         {
             "name": "symfony/console",
