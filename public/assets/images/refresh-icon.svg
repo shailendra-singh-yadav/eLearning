@@ -1,0 +1,13 @@
+<svg width="30" height="30" xmlns="http://www.w3.org/2000/svg">
+ <g>
+  <title>background</title>
+  <rect fill="none" id="canvas_background" height="402" width="582" y="-1" x="-1"/>
+ </g>
+ <g>
+  <title>Layer 1</title>
+  <path fill-opacity="0" id="svg_1" fill="#17469e" stroke="#17469e" stroke-width="2" stroke-linecap="round" stroke-miterlimit="10" d="m22.143,23.365c-1.922,1.643 -4.417,2.635 -7.143,2.635c-6.075,0 -11,-4.925 -11,-11"/>
+  <path id="svg_2" fill="none" stroke="#17469e" stroke-width="2" stroke-linecap="round" stroke-miterlimit="10" d="m7.857,6.635c1.922,-1.643 4.417,-2.635 7.143,-2.635c6.075,0 11,4.925 11,11"/>
+  <polygon fill="#17469e" id="svg_3" points="26,20 22,14 30,14 "/>
+  <polygon fill="#17469e" id="svg_4" points="4,10 8,16 0,16 "/>
+ </g>
+</svg>
