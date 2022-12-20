@@ -31,5 +31,5 @@ Route::post('register', [AuthApiController::class, 'signup']);
      
 Route::middleware('auth:sanctum')->group( function () {
     //Route::resource('blogs', BlogController::class);
-    Route::post('userlist',[App\Http\Controllers\Api\AuthApiController::class, 'userlist']);
+    Route::post('userlist',[App\Http\Controllers\Api\AuthApiController::class, 'user_list']);
 });

@@ -53,12 +53,13 @@ class AuthApiController extends BaseController
    
         return $this->sendResponse($success, 'User created successfully.');
     }
-    public function userlist(Request $request)
+    public function user_list(Request $request)
     {
         $blogs = User::all();
         //print_r($blogs);
         return $this->sendResponse($blogs, 'Posts fetched.');
     }
    
+    
    
 }
