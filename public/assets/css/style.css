@@ -10,7 +10,7 @@
 }
 html, body { height:100%;}
 body {font-family: 'Montserrat', Arial, Helvetica, sans-serif; font-smoothing:antialiased; color:var(--default); font-size: 0.8rem; background-color: #F1F5F9;}
-img { max-width:100%; height:auto;}
+/*img { max-width:100%; height:auto;}*/
 strong, b, .bold {font-weight:700;}
 .medium { font-weight: 600 !important; }
 .bolder {font-weight:900 !important;}

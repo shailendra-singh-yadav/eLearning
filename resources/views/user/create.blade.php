@@ -76,12 +76,19 @@
 					  <div class="col-md-6 form-group">
 						<div class="mb-3">
 						  <label for="formFile" class="form-label">Upload Image<span class="text-red">*</span></label>
-						  <input class="form-control" type="file" id="formFile" onchange="readURL(this);">
+						  <input class="form-control" name="user_image" type="file" id="formFile" onchange="readURL(this);">
+						  @error('user_image')
+							<p style="color:red;">{{ $message }}</p>
+						@enderror
 						</div>
 						</div>
 						<div class="col-md-6 col-lg-6">
                             <div class="form-group">
+								@if(isset($user) && $user->user_image!='')
+									<img id="images" class="img-thumbnail" src="{{Storage::disk('s3')->url('user_images/' . $user->user_image)}}" style="width: 150px; max-height: 150px;">
+								@else
                                 <img id="images" class="img-thumbnail" src="#" style="width: 150px; max-height: 150px; display: none;">
+								@endif
                             </div>
                         </div>
 					</div>
@@ -94,26 +101,26 @@
 
 							<label for="">Status<span class="text-red">*</span></label>
 							@php
-								$published = '';
-								$draft = ''; 
+								$active = '';
+								$inactive = ''; 
 								if(isset($user) && $user->status == '1')
-								  $published = 'selected'; 
+								  $active = 'selected'; 
 								elseif(old('status') == '1')
-								  $published = 'selected'; 
+								  $active = 'selected'; 
 
 								if(isset($user) && $user->status == '0')
-								  $draft = 'selected'; 
+								  $inactive = 'selected'; 
 								elseif(old('status') == '0')
-								  $draft = 'selected'; 
+								  $inactive = 'selected'; 
 
 								 
 							@endphp
 
 							<select name="status" id="status" class="form-control" data-size="8" title="Select Status">
 
-								<option value="1" {{ $published }}>Published</option>
+								<option value="1" {{ $active }}>Active</option>
 
-								<option value="0" {{ $draft }}>Draft</option>
+								<option value="0" {{ $inactive }}>Inactive</option>
 
 							</select>
 
@@ -150,7 +157,7 @@
         if (input.files && input.files[0]) {
             // Getting filename
             var fileName = input.files[0].name;
-            $('.custom-file-label').html(fileName);
+           // $('.custom-file-label').html(fileName);
 
             // Getting file extension
             var extension = input.files[0].name.split('.').pop().toLowerCase(),  //file extension from input file

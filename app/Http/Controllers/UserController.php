@@ -9,6 +9,8 @@ use App\Models\Role;
 use DB;
 use Hash;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Storage;
+use Auth;
     
 class UserController extends Controller
 {
@@ -25,9 +27,8 @@ class UserController extends Controller
 						->where([
 								['r.id', '!=', '1'],
 								['r.name', '!=', 'Admin'],
-							])
-                        ->paginate(10);
-						
+							])->paginate(1);
+		
 		 $roles = Role::where([
             ['id', '!=', '1'],
             ['name', '!=', 'Admin'],
@@ -62,8 +63,11 @@ class UserController extends Controller
             'name' => 'required',
             'email' => 'required|email|unique:users,email',
             'mobile_no' => 'required|numeric|digits:10',
-            'role' => 'required'
+            'role' => 'required',
+			'user_image'=>'required|mimes:jpg,jpeg,png,JPG,JPEG,PNG|max:2048'
         ]);
+		
+		//echo '<pre>';print_r($request->all());die;
 		
 		$user = new User;
 		$user->name       =  $request->input('name');
@@ -72,6 +76,14 @@ class UserController extends Controller
 		$user->role       =  $request->input('role');
 		$user->password   =  Hash::make('User@123');
 		$user->status     =  $request->input('status');
+		if ($request->file('user_image')){
+			$user_image = $request->file('user_image');
+			$original_name = str_replace(" ", "_", $user_image->getClientOriginalName());
+			$filename = time().'_'.$original_name;
+			$filePath = 'user_images/' .$filename;
+			Storage::disk('s3')->put($filePath, file_get_contents($user_image));
+			$user->user_image = $filename;
+		}
 		$user->save();
 		$user->assignRole($request->input('role'));
     
@@ -111,7 +123,8 @@ class UserController extends Controller
             'name' => 'required',
             'email' => 'required|email|unique:users,email,'.$id,
             'mobile_no' => 'required|numeric|digits:10',
-            'role' => 'required'
+            'role' => 'required',
+			'user_image'=>'nullable|mimes:jpg,jpeg,png,JPG,JPEG,PNG|max:2048'
         ]);
     
     
@@ -122,6 +135,14 @@ class UserController extends Controller
 		$user->role       =  $request->input('role');
 		$user->password   =  Hash::make('User@123');
 		$user->status     =  $request->input('status');
+		if ($request->file('user_image')){
+			$user_image = $request->file('user_image');
+			$original_name = str_replace(" ", "_", $user_image->getClientOriginalName());
+			$filename = time().'_'.$original_name;
+			$filePath = 'user_images/' .$filename;
+			Storage::disk('s3')->put($filePath, file_get_contents($user_image));
+			$user->user_image = $filename;
+		}
 		$user->save();
         DB::table('model_has_roles')->where('model_id',$id)->delete();
     
@@ -129,6 +150,53 @@ class UserController extends Controller
     
         return redirect()->route('user.index')->with('success','User updated successfully');
     }
+	
+	
+	
+	public function search(Request $request) {
+		
+		$users = User::select('users.*' ,'r.name as role_name')
+                        ->leftjoin('roles as r','users.role', '=', 'r.id')
+                        ->orderBy('id','DESC')
+						->where([
+								['r.id', '!=', '1'],
+								['r.name', '!=', 'Admin'],
+							]);
+                        
+			$search_array   = [];
+			$conditions     = [];
+			$paginationArr  = [];
+			if ($request->has('user_name') && $request->get('user_name')!='') {
+				$user_name = $request->get('user_name');
+				$users= $users->where('users.name', 'LIKE', "%{$user_name}%");
+				
+			}
+			if ($request->has('user_email') && $request->get('user_email')!='') {
+				$user_email = $request->get('user_email');
+				$users= $users->where('users.email', 'LIKE', "%{$user_email}%");
+				
+			}
+			if ($request->has('role') && $request->get('role')!='') {
+				$role = $request->get('role');
+				$users= $users->where('users.role', $role);
+			}
+			
+			   
+			//echo $request->get('page');die;
+		   
+		   $users = $users->paginate(1)->withQueryString();
+		   $pagination = $users->appends($search_array);
+			 
+			$roles = Role::where([
+				['id', '!=', '1'],
+				['name', '!=', 'Admin'],
+			])->orderBy('name','ASC')->get();
+			
+			return view('user.list',compact('users','roles'));
+			//echo '<pre>';print_r($search_array);die;
+		
+	}
+	
     
     /**
      * Remove the specified resource from storage.
