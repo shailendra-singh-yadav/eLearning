@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\API\AuthApiController;
 
 /*
 |--------------------------------------------------------------------------
@@ -16,4 +17,19 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
+});
+
+  
+/*
+|--------------------------------------------------------------------------
+| API Routes
+|--------------------------------------------------------------------------
+*/
+  
+Route::post('login', [AuthApiController::class, 'signin']);
+Route::post('register', [AuthApiController::class, 'signup']);
+     
+Route::middleware('auth:sanctum')->group( function () {
+    //Route::resource('blogs', BlogController::class);
+    Route::post('userlist',[App\Http\Controllers\Api\AuthApiController::class, 'user_list']);
 });
