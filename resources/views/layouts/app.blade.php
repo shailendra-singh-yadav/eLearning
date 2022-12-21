@@ -152,7 +152,7 @@
 
 			<div class="menu-logo">
 
-				<a href="dashboard.html" class="navbar-brand-logo">
+				<a href="{{ route('home') }}" class="navbar-brand-logo">
 
 					<img src="{{ asset('assets/images/logo.svg') }}" alt="Panasonic">
 
@@ -166,7 +166,7 @@
 
 				<ul class="nav flex-column" id="CollapseNav">
 
-					<li class="nav-item active"><a href="dashboard.html" class="nav-link">
+					<li class="nav-item active"><a href="{{ route('home') }}" class="nav-link">
 
 						<span class="nav-icon"><img src="{{ asset('assets/images/dashboard-nav.svg') }}" alt="Dashboard Icon"></span>
 
@@ -180,11 +180,11 @@
 
 						<span class="nav-title">User Management</span></a>						
 
-						<ul class="sub-menu collapse" id="CollapseNavOne" data-parent="#CollapseNav">
+						<ul class="sub-menu collapse {{ (request()->is('admin/user*') || request()->is('admin/roles*')) ?'show' : '' }}" id="CollapseNavOne" data-parent="#CollapseNav">
 
-							<li class="nav-item"><a class="nav-link" href="{{ route('user.index') }}">Users</a></li>
+							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/user*') ) ?'active' : '' }}" href="{{ route('user.index') }}">Users</a></li>
 
-							<li class="nav-item"><a class="nav-link" href="{{ route('roles.index') }}">Role</a></li>
+							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/roles*') ) ?'active' : '' }}" href="{{ route('roles.index') }}">Role</a></li>
 
 							<li class="nav-item"><a class="nav-link" href="users-permission.html">Permission</a></li>
 

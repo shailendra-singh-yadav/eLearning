@@ -71,7 +71,20 @@
 
 						</div>
 
-					</div>					
+					</div>
+					<div class="row">
+					  <div class="col-md-6 form-group">
+						<div class="mb-3">
+						  <label for="formFile" class="form-label">Upload Image<span class="text-red">*</span></label>
+						  <input class="form-control" type="file" id="formFile" onchange="readURL(this);">
+						</div>
+						</div>
+						<div class="col-md-6 col-lg-6">
+                            <div class="form-group">
+                                <img id="images" class="img-thumbnail" src="#" style="width: 150px; max-height: 150px; display: none;">
+                            </div>
+                        </div>
+					</div>
 
 					<div class="row">						
 
@@ -127,8 +140,42 @@
 					</div>					
 				</div>				
 			</form>
-				
+		</div>
+		
+	<script>
+    
+    var fileTypes = ['jpg','png'];  //acceptable file types
 
-			</div>
+    function readURL(input) {
+        if (input.files && input.files[0]) {
+            // Getting filename
+            var fileName = input.files[0].name;
+            $('.custom-file-label').html(fileName);
+
+            // Getting file extension
+            var extension = input.files[0].name.split('.').pop().toLowerCase(),  //file extension from input file
+                
+                isSuccess = fileTypes.indexOf(extension) > -1;  //is extension in acceptable types
+             
+            if (isSuccess) { //yes
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                   $('#images').attr('src', e.target.result);
+                }
+
+                reader.readAsDataURL(input.files[0]);
+                $("#images").css("display", "block");
+                $("#file_error").css("display", "none");
+            }
+            else { //no
+                //warning
+                //alert('The interest image must be a file of type: jpeg, png, jpg');
+                $("#file_error").css("display", "block");
+                $('#file_error').text('The  image must be a file of type: png').addClass('text-danger');
+                $("#images").css("display", "none");
+            }
+        }
+    }
+</script>
 
 @endsection
