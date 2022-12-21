@@ -195,13 +195,8 @@
 							@if(in_array("admin/permissions",$role_route_array) || Auth::user()->hasRole('Admin'))
 							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/permissions*') ) ?'active' : '' }}" href="{{ route('permissions.index') }}">Permission</a></li>
 							@endif
-
-						<ul class="sub-menu collapse {{ (request()->is('admin/user*') || request()->is('admin/roles*')) ?'show' : '' }}" id="CollapseNavOne" data-parent="#CollapseNav">
-							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/user*') ) ?'active' : '' }}" href="{{ route('user.index') }}">Users</a></li>
-							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/roles*') ) ?'active' : '' }}" href="{{ route('roles.index') }}">Role</a></li>
-							<li class="nav-item"><a class="nav-link" href="users-permission.html">Permission</a></li>
-
 						</ul>
+
 					</li>
 					@endif
 					@if(in_array("admin/brand",$role_route_array) || Auth::user()->hasRole('Admin'))
