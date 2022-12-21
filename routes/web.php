@@ -1,6 +1,10 @@
 <?php
 
+ 
+
 use Illuminate\Support\Facades\Route;
+
+ 
 
 /*
 |--------------------------------------------------------------------------
@@ -13,21 +17,45 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+ 
+
 
 Route::get('admin/', function () {
     return redirect(route('login'));
 });
 
+ 
+
+<<<<<<< HEAD
 
 //Route::post('logout', 'Auth\LoginController@logout')->name('logout');
+
+ 
+=======
+//Route::post('logout', 'Auth\LoginController@logout')->name('logout');
+>>>>>>> ec915d28e45271f9a702e80185e7a6165f5de4e2
 
 
 Route::group(['prefix'=>'admin'],function(){
     Auth::routes(['register' => true,]);
 });
 
+ 
+
 //Auth::routes();
 Route::group(['prefix'=>'admin','middleware' => []],function(){
+<<<<<<< HEAD
+
+    Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+
+// ------- Brand Route ----------//
+    Route::group(['middleware' => ['auth']], function() {
+        Route::resource('brand', App\Http\Controllers\BrandController::class);
+    });
+
+});
+=======
 	 
     Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 	
@@ -45,3 +73,4 @@ Route::group(['prefix'=>'admin','middleware' => []],function(){
 	});
 	
 });
+>>>>>>> ec915d28e45271f9a702e80185e7a6165f5de4e2
