@@ -196,13 +196,13 @@
 
 						<span class="nav-icon"><img src="{{ asset('assets/images/branch-nav.svg') }}" alt="Branch Management"></span>
 
-						<span class="nav-title">Branch Management</span></a>
+						<span class="nav-title">Brand Management</span></a>
 
 						<ul class="sub-menu collapse" id="CollapseNavTwo" data-parent="#CollapseNav">
 
-							<li class="nav-item"><a class="nav-link" href="branches.html">Branches</a></li>
+							<li class="nav-item"><a class="nav-link" href="branches.html">Brand  List</a></li>
 
-							<li class="nav-item"><a class="nav-link" href="add-branch.html">Add Branch</a></li>
+							<li class="nav-item"><a class="nav-link" href="{{url('')}}">Add Brand</a></li>
 
 						</ul>
 
