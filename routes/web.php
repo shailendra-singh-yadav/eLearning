@@ -43,23 +43,15 @@ Route::group(['prefix'=>'admin'],function(){
 Route::group(['prefix'=>'admin','middleware' => []],function(){
 
   Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-
-  // ------- Brand Route ----------//
-    Route::group(['middleware' => ['auth']], function() {
-        Route::resource('brand', App\Http\Controllers\BrandController::class);
-    });
-	
-	Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-	Route::group(['middleware' => ['auth']], function() {
+        Route::group(['middleware' => ['auth']], function() {
 		Route::resource('user', App\Http\Controllers\UserController::class)->except(['show']);
 		Route::get('user/search', [App\Http\Controllers\UserController::class, 'search'])->name('user.search');
 		Route::resource('roles', App\Http\Controllers\RoleController::class);
 		Route::resource('permissions', App\Http\Controllers\PermissionController::class);
+		Route::resource('brand', App\Http\Controllers\BrandController::class);
+	
 	});
 	
-	
-	
-
 });
 
 	 
