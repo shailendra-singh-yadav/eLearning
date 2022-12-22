@@ -101,7 +101,8 @@ class BrandController extends Controller
 
     public function destroy($id)
     {
-        //die('sumit');
+        //die('shailu'); 
+        
         $category = Brand::find($id);
         $result=$category->destroy($id);
         return redirect()->route('brand.index')->with('success','Brand deleted successfully');
