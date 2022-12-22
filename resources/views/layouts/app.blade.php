@@ -165,53 +165,24 @@
 				 </a>
 
 			</div>
-
+			<!-- Start menu items -->
 			<div class="navbar-menu">				
 
 				<ul class="nav flex-column" id="CollapseNav">
-
 					<li class="nav-item active"><a href="{{ route('home') }}" class="nav-link">
-
 						<span class="nav-icon"><img src="{{ asset('assets/images/dashboard-nav.svg') }}" alt="Dashboard Icon"></span>
-
 						<span class="nav-title">Dashboard</span></a>
-
 					</li>
-					
-
-
 
 					<li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavOne">
 						<span class="nav-icon"><img src="{{ asset('assets/images/group-nav.svg') }}" alt="User Management"></span>
-						<span class="nav-title">User Management</span></a>						
-
-
+						<span class="nav-title">User Management</span></a>		
 						<ul class="sub-menu collapse {{ (request()->is('admin/user*') || request()->is('admin/roles*') || request()->is('admin/permissions*') ) ?'show' : '' }}" id="CollapseNavOne" data-parent="#CollapseNav">
-
-
-							  <li class="nav-item"><a class="nav-link {{ (request()->is('admin/user*') ) ?'active' : '' }}" href="{{ route('user.index') }}">Users</a></li>
-
-
+							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/user*') ) ?'active' : '' }}" href="{{ route('user.index') }}">Users</a></li>
 							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/roles*') ) ?'active' : '' }}" href="{{ route('roles.index') }}">Role</a></li>
-
 							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/permissions*') ) ?'active' : '' }}" href="{{ route('permissions.index') }}">Permission</a></li>
-						
 						</ul>
-
 					</li>
-
-
-							
-							  <li class="nav-item"><a class="nav-link {{ (request()->is('admin/user*') ) ?'active' : '' }}" href="{{ route('user.index') }}">Users</a></li>
-							
-							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/roles*') ) ?'active' : '' }}" href="{{ route('roles.index') }}">Role</a></li>
-							
-							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/permissions*') ) ?'active' : '' }}" href="{{ route('permissions.index') }}">Permission</a></li>
-							
-						</ul>
-
-					</li>
-
 
 					<li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavTwo">
 						<span class="nav-icon"><img src="{{ asset('assets/images/branch-nav.svg') }}" alt="Branch Management"></span>
@@ -232,42 +203,27 @@
 						</ul>
 					</li>
 
-
 					<li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavThree">
-
 						<span class="nav-icon"><img src="{{ asset('assets/images/report-nav.svg') }}" alt="Reports"></span>
-
 						<span class="nav-title">Reports</span></a>
-
 						<ul class="sub-menu collapse" id="CollapseNavThree" data-parent="#CollapseNav">
-
 							<li class="nav-item"><a class="nav-link" href="waiting-time.html">Waiting Time</a></li>
-
 							<li class="nav-item"><a class="nav-link" href="feedback-report.html">Feedback Report</a></li>
-
 							<li class="nav-item"><a class="nav-link" href="staff-performance.html">Staff Performance</a></li>
-
 						</ul>
-
 					</li>
 
+
 				</ul>
-
 			</div>
-
 		</nav>
-
+		<!-- End menu items -->
 		<div class="dashboard">
 			@yield('content')
-			
 		</div>
 
-		
-
 		<script src="{{ asset('assets/js/bootstrap.bundle.min.js') }}"></script>
-
 		<script src="{{ asset('assets/js/bootstrap-select.min.js') }}"></script>
 
 	</body>
-
 </html>
