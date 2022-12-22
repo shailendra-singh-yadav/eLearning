@@ -2,7 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\API\AuthApiController;
+use App\Http\Controllers\Api\AuthApiController;
 
 /*
 |--------------------------------------------------------------------------
@@ -18,12 +18,9 @@ use App\Http\Controllers\API\AuthApiController;
 Route::controller(AuthApiController::class)->group(function(){
     Route::post('register', 'register');
     Route::post('login', 'login');
-
-    // Route::post('login', [AuthApiController::class, 'signin']);
-    // Route::post('register', [AuthApiController::class, 'signup']);
 }); 
 
- //Route::post('login', [AuthApiController::class, 'login']);
+//Route::post('login', [AuthApiController::class, 'login']);
      
 Route::middleware('auth:sanctum')->group( function () {
     //Route::resource('blogs', BlogController::class);
