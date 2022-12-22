@@ -189,7 +189,7 @@
 						<span class="nav-title">Brand Management</span></a>
 						<ul class="sub-menu collapse {{ (request()->is('admin/brand*')) ? 'show' : '' }}" id="CollapseNavTwo" data-parent="#CollapseNav">
 							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/brand*') ) ?'active' : '' }}" href="{{route('brand.index') }}">Brand  List</a></li>
-							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/brand/add') ) ?'active' : '' }}" href="{{route('brand.create') }}">Add Brand</a></li>
+							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/brand*') ) ?'active' : '' }}" href="{{route('brand.create') }}">Add Brand</a></li>
 						</ul>
 					</li>
 			
