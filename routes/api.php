@@ -15,19 +15,15 @@ use App\Http\Controllers\API\AuthApiController;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
-});
+Route::controller(AuthApiController::class)->group(function(){
+    Route::post('register', 'register');
+    Route::post('login', 'login');
 
-  
-/*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-*/
-  
-Route::post('login', [AuthApiController::class, 'signin']);
-Route::post('register', [AuthApiController::class, 'signup']);
+    // Route::post('login', [AuthApiController::class, 'signin']);
+    // Route::post('register', [AuthApiController::class, 'signup']);
+}); 
+
+ //Route::post('login', [AuthApiController::class, 'login']);
      
 Route::middleware('auth:sanctum')->group( function () {
     //Route::resource('blogs', BlogController::class);
