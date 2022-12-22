@@ -179,6 +179,8 @@
 					</li>
 					
 
+
+
 					<li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavOne">
 						<span class="nav-icon"><img src="{{ asset('assets/images/group-nav.svg') }}" alt="User Management"></span>
 						<span class="nav-title">User Management</span></a>						
@@ -194,6 +196,18 @@
 
 							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/permissions*') ) ?'active' : '' }}" href="{{ route('permissions.index') }}">Permission</a></li>
 						
+						</ul>
+
+					</li>
+
+
+							
+							  <li class="nav-item"><a class="nav-link {{ (request()->is('admin/user*') ) ?'active' : '' }}" href="{{ route('user.index') }}">Users</a></li>
+							
+							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/roles*') ) ?'active' : '' }}" href="{{ route('roles.index') }}">Role</a></li>
+							
+							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/permissions*') ) ?'active' : '' }}" href="{{ route('permissions.index') }}">Permission</a></li>
+							
 						</ul>
 
 					</li>
