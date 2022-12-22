@@ -26,8 +26,9 @@
 
 					</div>
 					<div class="row">
+					@if(!$permission->isEmpty())
 						<div class="col-md-6 form-group">
-							<label for="">{{ __('Permission:') }}<span class="text-red">*</span></label>
+							<label for="">{{ __('Permission:') }}</label>
 							@foreach($permission as $value)
 							<br><br><div class="btn-checkbox d-inline-block">
 							    <input type="checkbox" name="permission[]" value="{{$value->id}}" @if(in_array($value->id, $rolePermissions)) checked="checked" @endif  id="CheckDefine_{{ $value->id }}">
@@ -38,9 +39,10 @@
 							<p style="color:red;">{{ $message }}</p>
 							@enderror
 						</div>
+						@endif
 						
 						<div class="col-md-6 form-group">
-							<label for="">{{ __('Routes:') }}<span class="text-red">*</span></label>
+							<label for="">{{ __('Routes:') }}</label>
 							@foreach($routes as $key=>$value)
 							@if($key < 6)
 							@continue

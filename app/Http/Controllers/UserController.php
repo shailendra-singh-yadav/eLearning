@@ -21,14 +21,17 @@ class UserController extends Controller
      */
     public function index(Request $request)
     {
-        $users = User::select('users.*' ,'r.name as role_name')
+        /*$users = User::select('users.*' ,'r.name as role_name')
                         ->leftjoin('roles as r','users.role', '=', 'r.id')
                         ->orderBy('id','DESC')
 						->where([
 								['r.id', '!=', '1'],
 								['r.name', '!=', 'Admin'],
-							])->paginate(1);
-		
+							])->paginate(1);*/
+		$users = User::select('users.*' ,'r.name as role_name')
+                        ->leftjoin('roles as r','users.role', '=', 'r.id')
+                        ->orderBy('id','DESC')
+						->paginate(10);
 		 $roles = Role::where([
             ['id', '!=', '1'],
             ['name', '!=', 'Admin'],
@@ -184,7 +187,7 @@ class UserController extends Controller
 			   
 			//echo $request->get('page');die;
 		   
-		   $users = $users->paginate(1)->withQueryString();
+		   $users = $users->paginate(10)->withQueryString();
 		   $pagination = $users->appends($search_array);
 			 
 			$roles = Role::where([
