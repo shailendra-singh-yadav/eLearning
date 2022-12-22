@@ -184,31 +184,18 @@
 					<li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavOne">
 						<span class="nav-icon"><img src="{{ asset('assets/images/group-nav.svg') }}" alt="User Management"></span>
 						<span class="nav-title">User Management</span></a>						
-
-
-						<ul class="sub-menu collapse {{ (request()->is('admin/user*') || request()->is('admin/roles*') || request()->is('admin/permissions*') ) ?'show' : '' }}" id="CollapseNavOne" data-parent="#CollapseNav">
-
-
+  						<ul class="sub-menu collapse {{ (request()->is('admin/user*') || request()->is('admin/roles*') || request()->is('admin/permissions*') ) ?'show' : '' }}" id="CollapseNavOne" data-parent="#CollapseNav">
 							  <li class="nav-item"><a class="nav-link {{ (request()->is('admin/user*') ) ?'active' : '' }}" href="{{ route('user.index') }}">Users</a></li>
-
-
-							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/roles*') ) ?'active' : '' }}" href="{{ route('roles.index') }}">Role</a></li>
-
-							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/permissions*') ) ?'active' : '' }}" href="{{ route('permissions.index') }}">Permission</a></li>
-						
+							  <li class="nav-item"><a class="nav-link {{ (request()->is('admin/roles*') ) ?'active' : '' }}" href="{{ route('roles.index') }}">Role</a></li>
+    						  <li class="nav-item"><a class="nav-link {{ (request()->is('admin/permissions*') ) ?'active' : '' }}" href="{{ route('permissions.index') }}">Permission</a></li>
 						</ul>
 
 					</li>
-
-
-							
+					  <!--  <ul>
 							  <li class="nav-item"><a class="nav-link {{ (request()->is('admin/user*') ) ?'active' : '' }}" href="{{ route('user.index') }}">Users</a></li>
-							
-							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/roles*') ) ?'active' : '' }}" href="{{ route('roles.index') }}">Role</a></li>
-							
-							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/permissions*') ) ?'active' : '' }}" href="{{ route('permissions.index') }}">Permission</a></li>
-							
-						</ul>
+							  <li class="nav-item"><a class="nav-link {{ (request()->is('admin/roles*') ) ?'active' : '' }}" href="{{ route('roles.index') }}">Role</a></li>
+							  <li class="nav-item"><a class="nav-link {{ (request()->is('admin/permissions*') ) ?'active' : '' }}" href="{{ route('permissions.index') }}">Permission</a></li>
+						</ul>-->
 
 					</li>
 
@@ -226,9 +213,9 @@
 					<li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavthiree">
 						<span class="nav-icon"><img src="{{ asset('assets/images/branch-nav.svg') }}" alt="Branch Management"></span>
 						<span class="nav-title">Categorie Management</span></a>
-						<ul class="sub-menu collapse {{ (request()->is('admin/Categorie*')|| request()->is('admin/Categorie*')) ? 'show' : '' }}" id="CollapseNavthiree" data-parent="#CollapseNav">
-							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/Categorie*') ) ?'active' : '' }}" href="#">Categorie List</a></li>
-							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/Categorie*') ) ?'active' : '' }}" href="#">Add Categorie</a></li>
+						<ul class="sub-menu collapse {{ (request()->is('admin/categorie*')|| request()->is('admin/categorie*')) ? 'show' : '' }}" id="CollapseNavthiree" data-parent="#CollapseNav">
+							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/categorie*') ) ?'active' : '' }}" href="{{ route('categorie.index')}}">Categorie List</a></li>
+							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/categorie*') ) ?'active' : '' }}" href="{{route('categorie.create')}}>Add Categorie</a></li>
 						</ul>
 					</li>
 
