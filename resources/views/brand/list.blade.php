@@ -1,453 +1,111 @@
-<!DOCTYPE html>
+@extends('layouts.app')
+@section('content')
 
-<!--[if IE 8]><html class="ie ie8" lang="en-US"><![endif]-->
-
-<!--[if !(IE 8)]><!-->
-
-<html lang="en-US">
-
-	<!--<![endif]-->
-
-	<head>
-
-		<meta charset="utf-8">
-
-		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-
-		<meta name="SKYPE_TOOLBAR" content="SKYPE_TOOLBAR_PARSER_COMPATIBLE" />
-
-		<title>Panasonic | Dashboard</title>
-
-		<link rel="icon" href="images/favicon.ico">
-
-		<link rel="shortcut icon" href="images/favicon.ico" type="image/vnd.microsoft.icon"/>
-
-		<link rel="preconnect" href="https://fonts.gstatic.com">
-
-		<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
-
-		<link rel="stylesheet" href="css/bootstrap.min.css" type="text/css">
-
-		<link rel="stylesheet" href="css/bootstrap-select.min.css" type="text/css">
-
-		<link rel="stylesheet" href="css/bootstrap-datepicker.min.css" type="text/css">	
-
-		<link rel="stylesheet" href="css/style.css" type="text/css">
-
-		<!--[if lt IE 9]>
-
-		<script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-
-		<script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-
-		<![endif]-->
-
-		<script src="https://code.jquery.com/jquery-2.1.1.min.js"></script>		
-
-	</head>
-
-	<body>
-
-		<header class="page-topbar">
-
-			<div class="d-flex h-100">
-
-				<div class="topbar-search col-sm-6 p-0">
-
-					<input type="text" class="form-control" placeholder="Search">
-
-				</div>
-
-				<div class="col-sm-6 p-0 d-flex justify-content-end">					
-
-						<div class="header-notify dropdown">
-
-							<a href="javascript:void(0);" class="nav-link" data-toggle="dropdown">
-
-								<img src="images/bell.svg" alt="Notification icon">
-
-								<span class="badge">3</span>
-
-							</a>
-
-							<div class="dropdown-menu dropdown-menu-right dropdown-lg">
-
-								<h6 class="dropdown-item-text font-15 m-0 py-3 border-bottom d-flex justify-content-between align-items-center">
-
-                                    Notifications <span class="badge badge-primary badge-pill">2</span>
-
-                                </h6>
-
-								<div class="notification-menu">
-
-									<a href="#" class="dropdown-item py-3">
-
-                                        <small class="float-right text-muted pl-2">2 min ago</small>
-
-                                        <div class="media">                                            
-
-                                            <div class="media-body align-self-center ml-2 text-truncate">
-
-                                                <h6 class="my-0 font-weight-normal text-dark">Your order is placed</h6>
-
-                                                <small class="text-muted mb-0">Dummy text of the printing and industry.</small>
-
-                                            </div>
-
-                                        </div>
-
-                                    </a>
-
-								</div>
-
-							</div>
-
-						</div>
-
-						<div class="header-avtar dropdown">
-
-							<a href="javascript:void(0);" class="nav-link" data-toggle="dropdown">
-
-								<img src="images/avtar.jpg" alt="Avtar" class="rounded avtar-img">
-
-								<span class="avtar-title pl-2">Pankaj Sharma</span>
-
-							</a>
-
-							<div class="dropdown-menu dropdown-menu-right">
-
-								<a href="#" class="dropdown-item">Profile</a>
-
-								<a href="#" class="dropdown-item">Setting</a>
-
-								<div class="dropdown-divider mb-0"></div>
-
-								<a href="index.html" class="dropdown-item">Logout</a>								
-
-							</div>
-
-						</div>
-
-				
-
-				</div>
-
-			</div>
-
-		</header>
-
-		<nav class="vertical-menu">
-
-			<button class="nav-collapse-btn"><span></span></button>
-
-			<div class="menu-logo">
-
-				<a href="dashboard.html" class="navbar-brand-logo">
-
-					<img src="images/logo.svg" alt="Panasonic">
-
-					<span class="navbar-brand-title">QMS</span>
-
-				 </a>
-
-			</div>
-
-			<div class="navbar-menu">				
-
-				<ul class="nav flex-column" id="CollapseNav">
-
-					<li class="nav-item"><a href="dashboard.html" class="nav-link">
-
-						<span class="nav-icon"><img src="images/dashboard-nav.svg" alt="Dashboard Icon"></span>
-
-						<span class="nav-title">Dashboard</span></a>
-
-					</li>
-
-					<li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavOne">
-
-						<span class="nav-icon"><img src="images/group-nav.svg" alt="User Management"></span>
-
-						<span class="nav-title">User Management</span></a>						
-
-						<ul class="sub-menu collapse" id="CollapseNavOne" data-parent="#CollapseNav">
-
-							<li class="nav-item"><a class="nav-link" href="users.html">Users</a></li>
-
-							<li class="nav-item"><a class="nav-link" href="users-role.html">Role</a></li>
-
-							<li class="nav-item"><a class="nav-link" href="users-permission.html">Permission</a></li>
-
-						</ul>
-
-					</li>
-
-					<li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavTwo">
-
-						<span class="nav-icon"><img src="images/branch-nav.svg" alt="Branch Management"></span>
-
-						<span class="nav-title">Branch Management</span></a>
-
-						<ul class="sub-menu collapse" id="CollapseNavTwo" data-parent="#CollapseNav">
-
-							<li class="nav-item"><a class="nav-link" href="branches.html">Branches</a></li>
-
-							<li class="nav-item"><a class="nav-link" href="add-branch.html">Add Branch</a></li>
-
-						</ul>
-
-					</li>
-
-					<li class="nav-item active"><a href="javascript:void(0);" class="nav-link" data-toggle="collapse" data-target="#CollapseNavThree">
-
-						<span class="nav-icon"><img src="images/report-nav.svg" alt="Reports"></span>
-
-						<span class="nav-title">Reports</span></a>
-
-						<ul class="sub-menu collapse show" id="CollapseNavThree" data-parent="#CollapseNav">
-
-							<li class="nav-item"><a class="nav-link active" href="waiting-time.html">Waiting Time</a></li>
-
-							<li class="nav-item"><a class="nav-link" href="feedback-report.html">Feedback Report</a></li>
-
-							<li class="nav-item"><a class="nav-link" href="staff-performance.html">Staff Performance</a></li>
-
-						</ul>
-
-					</li>
-
-				</ul>
-
-			</div>
-
-		</nav>
-
-		<div class="dashboard">
-
-			<div class="dashboard-content">
+<div class="dashboard-content">
 
 				<header class="title-head d-flex align-items-center mb-5">
-
-					<h1 class="h4">User Role</h1>
-
-					<div class="ml-auto">
-
-						<a href="add-user.html" class="btn btn-light icon-right">Add User <img src="images/add-user.svg" alt=""></a>
-
-						<a href="javascript:void(0);" class="btn btn-light ml-2">Feb 10, 2021  : <span class="text-primary">Today</span>
-
-						</a>						
-
-					</div>
-
-				</header>
-
-				
+					<h1 class="h4">Brand</h1>
+     			</header>
 
 				<div class="bg-white rounded p-4 mb-4">
+					@if(session()->has('success'))
+						<div class="alert alert-success">
+						  <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+							{{ session()->get('success') }}
+						  </div>
+						@endif
 
-					<header class="title-head mb-4">
-
-						<h4 class="mb-0">Waiting Time</h4>								
-
+					<header class="title-head  mb-4">
+						<h4 class="mb-0">Search Brand</h4>
 					</header>
 
-					<canvas id="LineGraph" height="70"></canvas>
+					<div class="row">
+						<div class="col-md-4 form-group">
+							<label for="">Name</label>
+							<input type="text" class="form-control" placeholder="Enter name here">
+						</div>
 
+						<div class="col-md-4 form-group">
+							<label for="">Email</label>
+							<input type="text" class="form-control" placeholder="Enter email here">
+						</div>
+
+						<div class="col-md-4 form-group">
+							<label for="role">Role</label>
+							<select name="role" id="role" class="form-control" data-size="8" title="Select Role">
+								<option value="">Select Role</option>
+								<option value="">fff</option>
+							</select>
+						</div>
+					</div>
+
+					<div class="row row-gap justify-content-center">
+						<div class="col-6 col-lg-2 col-md-3">
+							<button type="reset" class="btn btn-outline-primary btn-block">Reset</button>
+						</div>
+						<div class="col-6 col-lg-2 col-md-3">
+							<button type="submit" class="btn btn-primary btn-block">Search</button>
+						</div>
+					</div>
 				</div>
 
-
+				
 
 				
 
 				<div class="bg-white rounded p-4">
-
 					<header class="title-head d-flex align-items-center mb-4">
-
-						<h4 class="mb-0">Waiting List</h4>						
-
-						<div class="ml-auto d-flex">
-
-							<select name="" id="" class="form-control w-auto mr-2">
-
-								<option value="">Active</option>
-
-								<option value="">Inactive</option>
-
-							</select>
-
-							<button type="button" class="btn btn-outline-primary d-flex align-items-center"><span class="icon-outline mr-1"><svg xmlns="http://www.w3.org/2000/svg" width="17.181" height="17.181" viewBox="0 0 17.181 17.181"><g transform="translate(-3.7 -3.7)"><path d="M20.081,22.5v3.462a1.731,1.731,0,0,1-1.731,1.731H6.231A1.731,1.731,0,0,1,4.5,25.962V22.5" transform="translate(0 -7.613)" fill="none" stroke="#17469e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/><path d="M10.5,15l4.328,4.328L19.156,15" transform="translate(-2.538 -4.441)" fill="none" stroke="#17469e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/><path d="M18,14.887V4.5" transform="translate(-5.709)" fill="none" stroke="#17469e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/></g></svg></span>Download CSV</button>
-
-						</div>
-
-						
-
+						<h4 class="mb-0">Brand List</h4>						
+							<a href="{{ route('brand.create') }}" class="btn btn-outline-primary ml-auto d-flex align-items-center"><span class="icon-fill mr-1"><svg  xmlns="http://www.w3.org/2000/svg" width="15.823" height="15.823" viewBox="0 0 15.823 15.823"><g transform="translate(-3.375 -3.375)"><path d="M18.616,15.345H15.345v3.271h-1.6V15.345H10.477v-1.6h3.271V10.477h1.6v3.271h3.271Z" transform="translate(-3.26 -3.26)" fill="#17469e"/><path d="M11.286,4.972A6.311,6.311,0,1,1,6.821,6.821a6.288,6.288,0,0,1,4.465-1.849m0-1.6A7.911,7.911,0,1,0,19.2,11.286a7.91,7.91,0,0,0-7.911-7.911Z" fill="#17469e"/></g></svg></span>Add New Brand</a>
 					</header>
-
 					<div class="table-responsive">
-
-						<table class="table v-aligm-middle medium m-0">
-
+						<table class="table v-aligm-middle medium">
 							<thead>
-
 								<tr>
-
-									<th>Booking ID</th>
-
-									<th>Service</th>																				
-
-									<th>Customer Name</th>																				
-
-									<th>Customer Number</th>	
-
-									<th>Time Slot</th>	
-
-									<th>Issues</th>	
-
-									<th width="80">Action</th>											
+								    <th>S.no</th>
+									<th>Brand Name</th>
+									<th>Brand Slug</th>
+									<th>Brand Images</th>
+									<th>Status</th>
+									<th width="140">Action</th>											
 
 								</tr>
-
 							</thead>
-
 							<tbody class="text-muted">
-
+							@php $sn=1; @endphp
+							@foreach($brands as $brand)
 								<tr>
+								    <td>{{ $sn++; }}  </td>
+									<td>{{ $brand->brand_name }}</td>
+									<td>{{ $brand->brand_slug }}</td>
+									<td> <img src="{{ Storage::disk('s3')->url('brand_images/'.$brand->image)}}" height="50" width="50"></td>
+     								<td> 
+										@if($brand->status=='1')
+											<span>Active</span>
+										@elseif($brand->status=='0')
+											<span>Inactive</span>
+										@endif  
+									</td>
+									<td>
+									
+									<form action="{{ route('brand.destroy', $brand->id) }}" method="POST">
+										@method('DELETE')
+										@csrf
+										<button class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="Delete"><img src="{{ asset('assets/images/delete.svg') }}" alt="Trash Icon"></button></form>
 
-									<td class="text-black">#RGD45214</td>
-
-									<td>Service No 1</td>									
-
-									<td>Ravneet Tajena</td>									
-
-									<td>9822352523</td>									
-
-									<td>02:00-03:00 PM</td>									
-
-									<td>Phone not working properly and also...</td>									
-
-									<td><button type="button" onclick="location.href='view-report.html';" class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="View Report"><img src="images/view-icon.svg" alt="View Icon"></button></td>
+								    <!--<button type="button" onclick="location.href='{{ route('brand.destroy',$brand->id) }}';" class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="Delete"><img src="{{ asset('assets/images/delete.svg') }}" alt="Trash Icon"></button>-->
+									<button type="button" onclick="location.href='{{ route('brand.edit',$brand->id) }}';" class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="Edit"><img src="{{ asset('assets/images/edit.svg') }}" alt="Edit Icon"></button>
+								    
+								</td>
 
 								</tr>
-
-								<tr>
-
-									<td class="text-black">#RGD45214</td>
-
-									<td>Service No 1</td>									
-
-									<td>Ravneet Tajena</td>									
-
-									<td>9822352523</td>									
-
-									<td>02:00-03:00 PM</td>									
-
-									<td>Phone not working properly and also...</td>									
-
-									<td><button type="button" onclick="location.href='view-report.html';" class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="View Report"><img src="images/view-icon.svg" alt="View Icon"></button></td>
-
-								</tr>
-
-								<tr>
-
-									<td class="text-black">#RGD45214</td>
-
-									<td>Service No 1</td>									
-
-									<td>Ravneet Tajena</td>									
-
-									<td>9822352523</td>									
-
-									<td>02:00-03:00 PM</td>									
-
-									<td>Phone not working properly and also...</td>									
-
-									<td><button type="button" onclick="location.href='view-report.html';" class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="View Report"><img src="images/view-icon.svg" alt="View Icon"></button></td>
-
-								</tr>
-
-								<tr>
-
-									<td class="text-black">#RGD45214</td>
-
-									<td>Service No 1</td>									
-
-									<td>Ravneet Tajena</td>									
-
-									<td>9822352523</td>									
-
-									<td>02:00-03:00 PM</td>									
-
-									<td>Phone not working properly and also...</td>									
-
-									<td><button type="button" onclick="location.href='view-report.html';" class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="View Report"><img src="images/view-icon.svg" alt="View Icon"></button></td>
-
-								</tr>
-
-								<tr>
-
-									<td class="text-black">#RGD45214</td>
-
-									<td>Service No 1</td>									
-
-									<td>Ravneet Tajena</td>									
-
-									<td>9822352523</td>									
-
-									<td>02:00-03:00 PM</td>									
-
-									<td>Phone not working properly and also...</td>									
-
-									<td><button type="button" onclick="location.href='view-report.html';" class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="View Report"><img src="images/view-icon.svg" alt="View Icon"></button></td>
-
-								</tr>
-
-								<tr>
-
-									<td class="text-black">#RGD45214</td>
-
-									<td>Service No 1</td>									
-
-									<td>Ravneet Tajena</td>									
-
-									<td>9822352523</td>									
-
-									<td>02:00-03:00 PM</td>									
-
-									<td>Phone not working properly and also...</td>									
-
-									<td><button type="button" onclick="location.href='view-report.html';" class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="View Report"><img src="images/view-icon.svg" alt="View Icon"></button></td>
-
-								</tr>
-
-								<tr>
-
-									<td class="text-black">#RGD45214</td>
-
-									<td>Service No 1</td>									
-
-									<td>Ravneet Tajena</td>									
-
-									<td>9822352523</td>									
-
-									<td>02:00-03:00 PM</td>									
-
-									<td>Phone not working properly and also...</td>									
-
-									<td><button type="button" onclick="location.href='view-report.html';" class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="View Report"><img src="images/view-icon.svg" alt="View Icon"></button></td>
-
-								</tr>
-
-								
-
-								
-
-								
-
+							@endforeach
 							</tbody>
-
+					
 						</table>
-
+						
+								<p class="no-record mt-3 text-center"> No Record Found</p> 
+							
 					</div>
 
 				</div>
@@ -492,148 +150,5 @@
 
 			</div>
 
-		</div>
 
-		
-
-		<script src="js/bootstrap.bundle.min.js"></script>
-
-		<script src="js/bootstrap-select.min.js"></script>
-
-		<script src="js/chart.min.js"></script>
-
-		<script src="js/waypoints.min.js"></script>
-
-		<script src="js/jquery.counterup.min.js"></script>		
-
-		<script src="js/bootstrap-datepicker.min.js"></script>
-
-		<script src="js/script.js"></script>	
-
-		<script>
-
-	    // LineGraph
-
-		var canvas = document.getElementById('LineGraph');
-
-			  var chartData = {
-
-			   type: 'line',
-
-
-
-			   data: {
-
-				  labels: ['10:00-11:00 AM', '11:00-11:59 AM', '12:00-01:00 PM', '01:00-02:00 PM', '02:00-03:00 PM', '03:00-04:00 PM'],
-
-				  datasets: [{
-
-					label: 'Waiting Time',			
-
-							 borderColor: '#17469E',
-
-							 borderWidth: 2,
-
-							 pointBorderWidth: 4,
-
-					  		 pointHoverBorderWidth: 10,
-
-					  		 pointHoverBackgroundColor: '#17469E',						  
-
-					  		 pointHitRadius: 10,					  
-
-							 pointBackgroundColor: '#17469E',							
-
-				  data: [12, 24, 32, 15, 18, 20],
-
-							 fill: false
-
-				  }]
-
-			   },
-
-			  options: {
-
-				 responsive: true,
-
-					plugins: {
-
-						legend: false,
-
-					},
-
-				scales: {
-
-
-
-					x: {
-
-						display: true,
-
-						grid: {
-
-							display: false,
-
-							offset: 10,
-
-						},
-
-						ticks: {
-
-							font: {
-
-								size: 11,
-
-							}
-
-						}
-
-
-
-					  },
-
-					y: {
-
-						title: {
-
-						display: true,
-
-						text: 'Mins',
-
-						align: 'center',
-
-						color: '#000000'
-
-					},
-
-						max: 50,				
-
-						min: 0,				
-
-						ticks: {
-
-							stepSize: 10,
-
-							font: {
-
-								size: 11,
-
-							}
-
-					  }
-
-					}
-
-				}
-
-			}
-
-			}
-
-	  var myChart = new Chart(canvas, chartData);
-
-		</script>
-
-	</body>
-
-</html>
+@endsection

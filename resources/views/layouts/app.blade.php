@@ -175,38 +175,33 @@
 					</li>
 
 					<li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavOne">
-
 						<span class="nav-icon"><img src="{{ asset('assets/images/group-nav.svg') }}" alt="User Management"></span>
-
 						<span class="nav-title">User Management</span></a>						
-
 						<ul class="sub-menu collapse {{ (request()->is('admin/user*') || request()->is('admin/roles*')) ?'show' : '' }}" id="CollapseNavOne" data-parent="#CollapseNav">
-
 							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/user*') ) ?'active' : '' }}" href="{{ route('user.index') }}">Users</a></li>
-
 							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/roles*') ) ?'active' : '' }}" href="{{ route('roles.index') }}">Role</a></li>
-
 							<li class="nav-item"><a class="nav-link" href="users-permission.html">Permission</a></li>
-
 						</ul>
-
 					</li>
 
 					<li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavTwo">
-
 						<span class="nav-icon"><img src="{{ asset('assets/images/branch-nav.svg') }}" alt="Branch Management"></span>
-
 						<span class="nav-title">Brand Management</span></a>
-
-						<ul class="sub-menu collapse" id="CollapseNavTwo" data-parent="#CollapseNav">
-
-							<li class="nav-item"><a class="nav-link" href="branches.html">Brand  List</a></li>
-
-							<li class="nav-item"><a class="nav-link" href="{{url('')}}">Add Brand</a></li>
-
+						<ul class="sub-menu collapse {{ (request()->is('admin/brand*')|| request()->is('admin/brand*')) ? 'show' : '' }}" id="CollapseNavTwo" data-parent="#CollapseNav">
+							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/brand*') ) ?'active' : '' }}" href="{{route('brand.index') }}">Brand  List</a></li>
+							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/brand*') ) ?'active' : '' }}" href="{{route('brand.create') }}">Add Brand</a></li>
 						</ul>
-
 					</li>
+
+					<li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavthiree">
+						<span class="nav-icon"><img src="{{ asset('assets/images/branch-nav.svg') }}" alt="Branch Management"></span>
+						<span class="nav-title">Categorie Management</span></a>
+						<ul class="sub-menu collapse {{ (request()->is('admin/Categorie*')|| request()->is('admin/Categorie*')) ? 'show' : '' }}" id="CollapseNavthiree" data-parent="#CollapseNav">
+							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/Categorie*') ) ?'active' : '' }}" href="#">Categorie List</a></li>
+							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/Categorie*') ) ?'active' : '' }}" href="#">Add Categorie</a></li>
+						</ul>
+					</li>
+
 
 					<li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavThree">
 
