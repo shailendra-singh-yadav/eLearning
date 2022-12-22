@@ -49,6 +49,8 @@ Route::group(['prefix'=>'admin','middleware' => []],function(){
 		Route::resource('roles', App\Http\Controllers\RoleController::class);
 		Route::resource('permissions', App\Http\Controllers\PermissionController::class);
 		Route::resource('brand', App\Http\Controllers\BrandController::class);
+		Route::resource('categorie', App\Http\Controllers\CategorieController::class);
+		Route::resource('stores', App\Http\Controllers\StoreController::class);
 	
 	});
 	
