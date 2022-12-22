@@ -4,11 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-<<<<<<< HEAD
     "content-hash": "7f5267770ae02fb2da6aeedcc46e1a63",
-=======
-    "content-hash": "c39d4f1a946512b8ad1b53114960d97b",
->>>>>>> 5bf1f704105aa43b41012973177189329558dba4
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -62,16 +58,16 @@
         },
         {
             "name": "aws/aws-sdk-php",
-            "version": "3.254.1",
+            "version": "3.255.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/aws/aws-sdk-php.git",
-                "reference": "c020b283360bd802ee24959ffb63d70603f8b408"
+                "reference": "1afa73a23916c1801dd89f987634e8e8c13d2b35"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/c020b283360bd802ee24959ffb63d70603f8b408",
-                "reference": "c020b283360bd802ee24959ffb63d70603f8b408",
+                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/1afa73a23916c1801dd89f987634e8e8c13d2b35",
+                "reference": "1afa73a23916c1801dd89f987634e8e8c13d2b35",
                 "shasum": ""
             },
             "require": {
@@ -150,9 +146,9 @@
             "support": {
                 "forum": "https://forums.aws.amazon.com/forum.jspa?forumID=80",
                 "issues": "https://github.com/aws/aws-sdk-php/issues",
-                "source": "https://github.com/aws/aws-sdk-php/tree/3.254.1"
+                "source": "https://github.com/aws/aws-sdk-php/tree/3.255.0"
             },
-            "time": "2022-12-20T19:28:05+00:00"
+            "time": "2022-12-21T20:15:15+00:00"
         },
         {
             "name": "brick/math",
@@ -1047,16 +1043,16 @@
         },
         {
             "name": "laravel/framework",
-            "version": "v9.45.0",
+            "version": "v9.45.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/framework.git",
-                "reference": "f2c51fdfcb0c50c19cdc49c2e82690ad1a21eafe"
+                "reference": "faeb20d3fc61b69790068161ab42bcf2d5faccbc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/framework/zipball/f2c51fdfcb0c50c19cdc49c2e82690ad1a21eafe",
-                "reference": "f2c51fdfcb0c50c19cdc49c2e82690ad1a21eafe",
+                "url": "https://api.github.com/repos/laravel/framework/zipball/faeb20d3fc61b69790068161ab42bcf2d5faccbc",
+                "reference": "faeb20d3fc61b69790068161ab42bcf2d5faccbc",
                 "shasum": ""
             },
             "require": {
@@ -1229,8 +1225,7 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2022-12-20T14:16:06+00:00"
-<<<<<<< HEAD
+            "time": "2022-12-21T19:37:46+00:00"
         },
         {
             "name": "laravel/helpers",
@@ -1287,8 +1282,6 @@
                 "source": "https://github.com/laravel/helpers/tree/v1.5.0"
             },
             "time": "2022-01-12T15:58:51+00:00"
-=======
->>>>>>> 5bf1f704105aa43b41012973177189329558dba4
         },
         {
             "name": "laravel/sanctum",
@@ -1894,7 +1887,6 @@
                 }
             ],
             "time": "2022-12-20T20:21:10+00:00"
-<<<<<<< HEAD
         },
         {
             "name": "league/flysystem-aws-s3-v3",
@@ -1908,31 +1900,11 @@
                 "type": "zip",
                 "url": "https://api.github.com/repos/thephpleague/flysystem-aws-s3-v3/zipball/f593bf91f94f2adf4f71513d29f1dfa693f2f640",
                 "reference": "f593bf91f94f2adf4f71513d29f1dfa693f2f640",
-=======
-
-        },
-        {
-            "name": "league/flysystem-aws-s3-v3",
-            "version": "3.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/thephpleague/flysystem-aws-s3-v3.git",
-                "reference": "f8ba6a92a5c1fdcbdd89dede009a1e6e1b93ba8c"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/flysystem-aws-s3-v3/zipball/f8ba6a92a5c1fdcbdd89dede009a1e6e1b93ba8c",
-                "reference": "f8ba6a92a5c1fdcbdd89dede009a1e6e1b93ba8c",
->>>>>>> 5bf1f704105aa43b41012973177189329558dba4
                 "shasum": ""
             },
             "require": {
                 "aws/aws-sdk-php": "^3.132.4",
-<<<<<<< HEAD
                 "league/flysystem": "^3.10.0",
-=======
-                "league/flysystem": "^2.0.0 || ^3.0.0",
->>>>>>> 5bf1f704105aa43b41012973177189329558dba4
                 "league/mime-type-detection": "^1.0.0",
                 "php": "^8.0.2"
             },
@@ -1968,7 +1940,6 @@
             ],
             "support": {
                 "issues": "https://github.com/thephpleague/flysystem-aws-s3-v3/issues",
-<<<<<<< HEAD
                 "source": "https://github.com/thephpleague/flysystem-aws-s3-v3/tree/3.10.3"
             },
             "funding": [
@@ -1986,13 +1957,6 @@
                 }
             ],
             "time": "2022-10-26T18:15:09+00:00"
-=======
-                "source": "https://github.com/thephpleague/flysystem-aws-s3-v3/tree/3.0.0"
-            },
-            "time": "2022-01-13T21:11:49+00:00"
-
-
->>>>>>> 5bf1f704105aa43b41012973177189329558dba4
         },
         {
             "name": "league/mime-type-detection",
