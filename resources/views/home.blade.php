@@ -3,27 +3,17 @@
 @section('content')
 <div class="dashboard-content">
 
-				<header class="title-head d-flex align-items-center mb-4">
+				<header class="title-head d-flex align-items-center mb-5">
 
 					<h1 class="h4">Dashboard</h1>
 
 					<div class="ml-auto">
 
+						<a href="add-client.html" class="btn btn-light icon-right">Referesh <img src="images/refresh-icon.svg" width="18" height="18" alt=""></a>
+
+						<a href="add-client.html" class="btn btn-light icon-right ml-2">Add Client <img src="images/add-user.svg" alt=""></a>
+
 						<a href="#" class="btn btn-light ml-2">Feb 10, 2021  : <span class="text-primary">Today</span></a>
-
-						<select name="" id="" class="form-control w-auto border-0 ml-2" title="Select Branch" data-size="8">
-
-							<option value="">Noida</option>
-
-							<option value="">Delhi</option>
-
-							<option value="">Faridabad</option>
-
-							<option value="">Ghaziabad</option>
-
-							<option value="">Haryana</option>
-
-						</select>
 
 					</div>
 
@@ -37,37 +27,19 @@
 
 						<div class="card dash-card bg-dark dash-card-1 dark text-white p-4 border-0">
 
-							<div class="dropdown">
-
-								<a href="#" class="dropdown-dots" data-toggle="dropdown">...</a>
-
-							  <div class="dropdown-menu dropdown-menu-right">
-
-								<a href="#" class="dropdown-item">Link 1</a>
-
-								<a href="#" class="dropdown-item">Link 2</a>
-
-								<a href="#" class="dropdown-item">Link 3</a>
-
-								<a href="#" class="dropdown-item">Link 4</a>
-
-							  </div>
-
-							</div>
-
 							<div class="media align-items-center mb-3">
 
 								<img src="images/calendar-tick.svg" alt="" class="media-img mr-3">
 
 								<div class="media-body">
 
-									<h3 class="m-0 counter">5341</h3>
+									<h3 class="m-0 counter">1091</h3>
 
 								</div>
 
 							</div>
 
-							<h5 class="m-0">No. of Appointments</h5>							
+							<h5 class="m-0">Active Clients</h5>							
 
 						</div>
 
@@ -77,37 +49,19 @@
 
 						<div class="card dash-card bg-dark dash-card-2 dark text-white p-4 border-0">
 
-							<div class="dropdown">
-
-								<a href="#" class="dropdown-dots" data-toggle="dropdown">...</a>
-
-							  <div class="dropdown-menu dropdown-menu-right">
-
-								<a href="#" class="dropdown-item">Link 1</a>
-
-								<a href="#" class="dropdown-item">Link 2</a>
-
-								<a href="#" class="dropdown-item">Link 3</a>
-
-								<a href="#" class="dropdown-item">Link 4</a>
-
-							  </div>
-
-							</div>
-
 							<div class="media align-items-center mb-3">
 
 								<img src="images/calendar-tick.svg" alt="" class="media-img mr-3">
 
 								<div class="media-body">
 
-									<h3 class="m-0 counter">4722</h3>
+									<h3 class="m-0 counter">48</h3>
 
 								</div>
 
 							</div>
 
-							<h5 class="m-0">No. of Check in</h5>							
+							<h5 class="m-0">Inactive Clients</h5>							
 
 						</div>
 
@@ -117,23 +71,7 @@
 
 						<div class="card dash-card bg-dark dash-card-3 dark text-white p-4 border-0">
 
-							<div class="dropdown">
-
-								<a href="#" class="dropdown-dots" data-toggle="dropdown">...</a>
-
-							  <div class="dropdown-menu dropdown-menu-right">
-
-								<a href="#" class="dropdown-item">Link 1</a>
-
-								<a href="#" class="dropdown-item">Link 2</a>
-
-								<a href="#" class="dropdown-item">Link 3</a>
-
-								<a href="#" class="dropdown-item">Link 4</a>
-
-							  </div>
-
-							</div>
+						
 
 							<div class="media align-items-center mb-3">
 
@@ -141,13 +79,13 @@
 
 								<div class="media-body">
 
-									<h3 class="m-0 counter">1052</h3>
+									<h3 class="m-0 counter">132</h3>
 
 								</div>
 
 							</div>
 
-							<h5 class="m-0">No. of Dropouts</h5>							
+							<h5 class="m-0">Due Renewal</h5>							
 
 						</div>
 
@@ -157,23 +95,7 @@
 
 						<div class="card dash-card bg-dark dash-card-4 dark text-white p-4 border-0">
 
-							<div class="dropdown">
-
-								<a href="#" class="dropdown-dots" data-toggle="dropdown">...</a>
-
-							  <div class="dropdown-menu dropdown-menu-right">
-
-								<a href="#" class="dropdown-item">Link 1</a>
-
-								<a href="#" class="dropdown-item">Link 2</a>
-
-								<a href="#" class="dropdown-item">Link 3</a>
-
-								<a href="#" class="dropdown-item">Link 4</a>
-
-							  </div>
-
-							</div>
+							
 
 							<div class="media align-items-center mb-3">
 
@@ -181,13 +103,13 @@
 
 								<div class="media-body">
 
-									<h3 class="m-0 counter">4755</h3>
+									<h3 class="m-0 counter">52</h3>
 
 								</div>
 
 							</div>
 
-							<h5 class="m-0">No. of Feedback</h5>							
+							<h5 class="m-0">Expired Subscription</h5>							
 
 						</div>
 
@@ -203,357 +125,33 @@
 
 						<div class="bg-white rounded p-4 h-100">
 
-							<header class="title-head row align-items-center mb-4">								
+							<header class="title-head d-flex align-items-center mb-4">
 
-								<h4 class="mb-0 col-md-3">Queue Data</h4>
+								<h4 class="mb-0">Subscription</h4>
 
-								<div class="col-md-6">
+								<div class="ml-auto d-flex align-items-center">
 
-									<ul class="nav nav-pills nav-sm justify-content-center" id="branchTab" role="tablist">
+									<div class="d-flex align-items-center medium mr-5">
 
-										<li class="nav-item"><a href="#BranchActive" class="nav-link active" data-toggle="tab"  role="tab">Active</a></li>
+										<span class="lagend-tile mr-2" style="background-color: #f6a61d;"></span>
 
-										<li class="nav-item"><a href="#BranchClosed" class="nav-link" data-toggle="tab"  role="tab">Closed</a></li>
+										<span class="flex-fill">Customers</span>							
 
-										<li class="nav-item"><a href="#BranchWaiting" class="nav-link" data-toggle="tab"  role="tab">Waiting</a></li>
+									</div>
 
-									</ul>
+									<div class="d-flex align-items-center medium">
+
+										<span class="lagend-tile mr-2" style="background-color: #3fb65f;"></span>
+
+										<span class="flex-fill">Licenses</span>							
+
+									</div>
 
 								</div>
-
-								<div class="col-md-3 text-sm-right">
-
-									<a href="branches.html" class="btn btn-sm btn-outline-primary">View All</a>
-
-								</div>								
 
 							</header>
 
-							
-
-							<div class="tab-content">
-
-							  <div class="tab-pane fade show active" id="BranchActive" role="tabpanel">
-
-								  <div class="table-responsive">
-
-									<table class="table v-aligm-middle medium">
-
-										<thead>
-
-											<tr>
-
-												<th>Branch Name</th>
-
-												<th>Service</th>
-
-												<th>Executive</th>
-
-												<th>Booking ID</th>
-
-												<th>Time Slot</th>											
-
-											</tr>
-
-										</thead>
-
-										<tbody>
-
-											<tr>
-
-												<td>Panasonic Branch 3</td>
-
-												<td class="text-muted">Service No. 1</td>
-
-												<td class="text-muted">Ravneet Tajena</td>
-
-												<td class="text-muted">DFC025132</td>
-
-												<td class="text-muted">02:00-03:00 PM</td>
-
-											</tr>
-
-											<tr>
-
-												<td>Panasonic Branch 2</td>
-
-												<td class="text-muted">Service No. 1</td>
-
-												<td class="text-muted">Nidhi Chauhan</td>
-
-												<td class="text-muted">FGH253525</td>
-
-												<td class="text-muted">03:00-04:00 PM</td>
-
-											</tr>
-
-											<tr>
-
-												<td>Panasonic Branch 3</td>
-
-												<td class="text-muted">Service No. 5</td>
-
-												<td class="text-muted">Ravneet Tajena</td>
-
-												<td class="text-muted">DFC025132</td>
-
-												<td class="text-muted">02:00-03:00 PM</td>
-
-											</tr>
-
-											<tr>
-
-												<td>Panasonic Branch 2</td>
-
-												<td class="text-muted">Service No. 3</td>
-
-												<td class="text-muted">Chauhan Singh</td>
-
-												<td class="text-muted">FGH253558</td>
-
-												<td class="text-muted">04:30-05:00 PM</td>
-
-											</tr>
-
-											<tr>
-
-												<td>Panasonic Branch 2</td>
-
-												<td class="text-muted">Service No. 1</td>
-
-												<td class="text-muted">Nidhi Chauhan</td>
-
-												<td class="text-muted">FGH253525</td>
-
-												<td class="text-muted">03:00-04:00 PM</td>
-
-											</tr>
-
-											<tr>
-
-												<td>Panasonic Branch 3</td>
-
-												<td class="text-muted">Service No. 5</td>
-
-												<td class="text-muted">Ravneet Tajena</td>
-
-												<td class="text-muted">DFC025132</td>
-
-												<td class="text-muted">02:00-03:00 PM</td>
-
-											</tr>
-
-											<tr>
-
-												<td>Panasonic Branch 3</td>
-
-												<td class="text-muted">Service No. 5</td>
-
-												<td class="text-muted">Ravneet Tajena</td>
-
-												<td class="text-muted">DFC025132</td>
-
-												<td class="text-muted">02:00-03:00 PM</td>
-
-											</tr>
-
-										</tbody>
-
-									</table>
-
-								</div>
-
-							  </div>
-
-							  <div class="tab-pane fade" id="BranchClosed" role="tabpanel">
-
-								  <div class="table-responsive">
-
-									<table class="table v-aligm-middle medium">
-
-										<thead>
-
-											<tr>
-
-												<th>Branch Name</th>
-
-												<th>Service</th>
-
-												<th>Executive</th>
-
-												<th>Booking ID</th>
-
-												<th>Time Slot</th>											
-
-											</tr>
-
-										</thead>
-
-										<tbody>											
-
-											<tr>
-
-												<td>Panasonic Branch 2</td>
-
-												<td class="text-muted">Service No. 1</td>
-
-												<td class="text-muted">Nidhi Chauhan</td>
-
-												<td class="text-muted">FGH253525</td>
-
-												<td class="text-muted">03:00-04:00 PM</td>
-
-											</tr>
-
-											<tr>
-
-												<td>Panasonic Branch 3</td>
-
-												<td class="text-muted">Service No. 5</td>
-
-												<td class="text-muted">Ravneet Tajena</td>
-
-												<td class="text-muted">DFC025132</td>
-
-												<td class="text-muted">02:00-03:00 PM</td>
-
-											</tr>
-
-											<tr>
-
-												<td>Panasonic Branch 2</td>
-
-												<td class="text-muted">Service No. 3</td>
-
-												<td class="text-muted">Chauhan Singh</td>
-
-												<td class="text-muted">FGH253558</td>
-
-												<td class="text-muted">04:30-05:00 PM</td>
-
-											</tr>
-
-											<tr>
-
-												<td>Panasonic Branch 2</td>
-
-												<td class="text-muted">Service No. 1</td>
-
-												<td class="text-muted">Nidhi Chauhan</td>
-
-												<td class="text-muted">FGH253525</td>
-
-												<td class="text-muted">03:00-04:00 PM</td>
-
-											</tr>
-
-											<tr>
-
-												<td>Panasonic Branch 3</td>
-
-												<td class="text-muted">Service No. 5</td>
-
-												<td class="text-muted">Ravneet Tajena</td>
-
-												<td class="text-muted">DFC025132</td>
-
-												<td class="text-muted">02:00-03:00 PM</td>
-
-											</tr>
-
-
-
-
-
-										</tbody>
-
-									</table>
-
-								</div>
-
-							  </div>
-
-							  <div class="tab-pane fade" id="BranchWaiting" role="tabpanel">
-
-								  <div class="table-responsive">
-
-									<table class="table v-aligm-middle medium">
-
-										<thead>
-
-											<tr>
-
-												<th>Branch Name</th>
-
-												<th>Service</th>
-
-												<th>Executive</th>
-
-												<th>Booking ID</th>
-
-												<th>Time Slot</th>											
-
-											</tr>
-
-										</thead>
-
-										<tbody>
-
-											<tr>
-
-												<td>Panasonic Branch 3</td>
-
-												<td class="text-muted">Service No. 1</td>
-
-												<td class="text-muted">Ravneet Tajena</td>
-
-												<td class="text-muted">DFC025132</td>
-
-												<td class="text-muted">02:00-03:00 PM</td>
-
-											</tr>											
-
-											<tr>
-
-												<td>Panasonic Branch 2</td>
-
-												<td class="text-muted">Service No. 1</td>
-
-												<td class="text-muted">Nidhi Chauhan</td>
-
-												<td class="text-muted">FGH253525</td>
-
-												<td class="text-muted">03:00-04:00 PM</td>
-
-											</tr>
-
-											<tr>
-
-												<td>Panasonic Branch 3</td>
-
-												<td class="text-muted">Service No. 5</td>
-
-												<td class="text-muted">Ravneet Tajena</td>
-
-												<td class="text-muted">DFC025132</td>
-
-												<td class="text-muted">02:00-03:00 PM</td>
-
-											</tr>
-
-
-
-
-
-										</tbody>
-
-									</table>
-
-								</div>
-
-							  </div>
-
-							</div>
+							<canvas id="LineGraph" height="120"></canvas>
 
 						</div>
 
@@ -563,179 +161,57 @@
 
 						<div class="bg-white rounded p-4 h-100">
 
-							<header class="title-head d-flex align-items-center mb-4">
+							<header class="title-head mb-5">
 
-								<div class="mr-auto">
-
-									<h4 class="mb-0">Serving Time</h4>
-
-									<span class="text-muted">34 Services</span>
-
-								</div>								
-
-								<a href="waiting-time.html" class="btn btn-sm btn-outline-primary ml-auto">View All</a>
+								<h4 class="mb-0">Customer Report</h4>								
 
 							</header>
 
-							<div class="table-responsive">
+							<div class="col-sm-6 p-0 m-auto">
 
-								<table class="table medium">
+								<div class="doughnut relative">
 
-									<thead>
+									<canvas id="DoughnutGraph"></canvas>									
 
-										<tr>
-
-											<th width="55%">Service Center</th>
-
-											<th>Average Time Taken</th>
-
-										</tr>
-
-									</thead>
-
-									<tbody>
-
-										<tr>
-
-											<td>
-
-												<div class="d-flex">
-
-													<div class="pr-2">
-
-														<span class="status bg-success"></span>
-
-													</div>
-
-													<div class="flex-fill">
-
-														<span class="d-block">Service center 1</span>
-
-														<div class="d-flex align-items-center">
-
-															<span class="text-muted small">15 mins <span class="text-black">AT</span></span> 
-
-															<a href="#" class="btn btn-sm btn-icon btn-icon-sm p-1"><img src="images/view-icon.svg" alt="View" width="16"></a>
-
-														</div>
-
-													</div>
-
-												</div>												
-
-											</td>
-
-											<td class="text-muted">21 mins</td>											
-
-										</tr>
-
-										<tr>
-
-											<td>
-
-												<div class="d-flex">
-
-													<div class="pr-2">
-
-														<span class="status bg-danger"></span>
-
-													</div>
-
-													<div class="flex-fill">
-
-														<span class="d-block">Service center 4</span>
-
-														<div class="d-flex align-items-center">
-
-															<span class="text-muted small">30 mins <span class="text-black">AT</span></span> 
-
-															<a href="#" class="btn btn-sm btn-icon btn-icon-sm p-1"><img src="images/view-icon.svg" alt="View" width="16"></a>
-
-														</div>
-
-													</div>
-
-												</div>												
-
-											</td>
-
-											<td class="text-muted">21 mins</td>											
-
-										</tr>
-
-										<tr>
-
-											<td>
-
-												<div class="d-flex">
-
-													<div class="pr-2">
-
-														<span class="status bg-danger"></span>
-
-													</div>
-
-													<div class="flex-fill">
-
-														<span class="d-block">Service center 2</span>
-
-														<div class="d-flex align-items-center">
-
-															<span class="text-muted small">10 mins <span class="text-black">AT</span></span> 
-
-															<a href="#" class="btn btn-sm btn-icon btn-icon-sm p-1"><img src="images/view-icon.svg" alt="View" width="16"></a>
-
-														</div>
-
-													</div>
-
-												</div>												
-
-											</td>
-
-											<td class="text-muted">35 mins</td>											
-
-										</tr>
-
-										<tr>
-
-											<td>
-
-												<div class="d-flex">
-
-													<div class="pr-2">
-
-														<span class="status bg-success"></span>
-
-													</div>
-
-													<div class="flex-fill">
-
-														<span class="d-block">Service center 2</span>
-
-														<div class="d-flex align-items-center">
-
-															<span class="text-muted small">45 mins <span class="text-black">AT</span></span> 
-
-															<a href="#" class="btn btn-sm btn-icon btn-icon-sm p-1"><img src="images/view-icon.svg" alt="View" width="16"></a>
-
-														</div>
-
-													</div>
-
-												</div>												
-
-											</td>
-
-											<td class="text-muted">50 mins</td>											
-
-										</tr>
-
-									</tbody>
-
-								</table>
+								</div>								
 
 							</div>
+
+
+
+							<div class="mt-4">
+
+								<div class="d-flex align-items-center medium mb-3">
+
+									<span class="lagend-tile mr-2" style="background-color: #f6a61d;"></span>
+
+									<span class="flex-fill">Basic Customers</span>							
+
+									<span class="ml-auto">3,211</span>							
+
+								</div>
+
+								<div class="d-flex align-items-center medium mb-3">
+
+									<span class="lagend-tile mr-2" style="background-color: #3fb65f;"></span>
+
+									<span class="flex-fill">Advanced Customers</span>							
+
+									<span class="ml-auto">2,145</span>							
+
+								</div>
+
+								<div class="d-flex align-items-center medium">
+
+									<span class="lagend-tile mr-2" style="background-color: #5c4e8e;"></span>
+
+									<span class="flex-fill">Priority Customers</span>							
+
+									<span class="ml-auto">1,114</span>							
+
+								</div>
+
+							</div>							
 
 						</div>
 
@@ -745,71 +221,215 @@
 
 				
 
-				<div class="row">
+				
 
-					<div class="col-md-7 mb-4">
+				<div class="bg-white rounded p-4">
 
-						<div class="bg-white rounded p-4 h-100">
+					<header class="title-head d-flex align-items-center mb-4">
 
-							<header class="title-head mb-4">
+						<h4 class="mb-0">Clients</h4>
 
-								<h4 class="mb-0">Waiting Time</h4>								
+						<div class="ml-5">
 
-							</header>
+							<a href="#" class="btn btn-sm bg-gray text-muted">Due Renewal</a>
 
-							<canvas id="LineGraph" height="130"></canvas>
-
-						</div>
-
-					</div>
-
-					<div class="col-md-5 mb-4">
-
-						<div class="bg-white branch-donut rounded p-4 h-100">
-
-							<header class="title-head d-flex align-items-center mb-5">
-
-								<h4 class="mb-0">Branch Performance</h4>
-
-								<div class="ml-auto d-flex align-items-center">
-
-									<button type="button" class="btn btn-sm btn-icon btn-outline-primary mr-1"><svg xmlns="http://www.w3.org/2000/svg" width="9.102" height="16.203" viewBox="0 0 9.102 16.203"><path d="M9,13.5l6.688,6.687L22.375,13.5" transform="translate(21.188 -7.586) rotate(90)" fill="none" stroke="#17469e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></button>
-
-									<button type="button" class="btn btn-sm btn-icon btn-outline-primary"><svg xmlns="http://www.w3.org/2000/svg" width="9.102" height="16.203" viewBox="0 0 9.102 16.203"><path d="M9,13.5l6.688,6.687L22.375,13.5" transform="translate(-12.086 23.789) rotate(-90)" fill="none" stroke="#17469e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></button>
-
-								</div>
-
-							</header>
-
-							<div class="col-sm-5 p-0 m-auto">
-
-								<div class="doughnut relative">
-
-									<canvas id="DoughnutGraph"></canvas>
-
-									<h3 class="count-title">88%</h3>
-
-								</div>								
-
-							</div>
-
-							
-
-							<div class="pt-4 text-center">
-
-								<h5 class="text-success">Positive Feedback</h5>
-
-								<h4 class="text-uppercase bold text-black m-0">New Delhi Branch</h4>
-
-							</div>
-
-							
+							<a href="#" class="btn btn-sm bg-gray text-muted ml-2">Expired</a>
 
 						</div>
 
+						<div class="ml-auto">
+
+							<select class="selectpicker" data-width="150" data-style="btn-outline-primary">
+
+								<option>Subscription</option>
+
+							</select>
+
+						<a href="client-manegement.html" class="btn btn-outline-primary ml-2">View All</a>
+
 					</div>
 
-				</div>				
+					</header>
+
+					<div class="table-responsive">
+
+						<table class="table v-aligm-middle medium">
+
+							<thead>
+
+								<tr>
+
+									<th>Organisation Name</th>
+
+									<th>Domain</th>
+
+									<th>Subscription</th>
+
+									<th>Contact Person</th>
+
+									<th>Contact Number</th>
+
+									<th>Licences</th>
+
+									<th>End Date</th>
+
+									<th>Status</th>
+
+									<th>Action</th>
+
+								</tr>
+
+							</thead>
+
+							<tbody>
+
+								<tr>
+
+									<td>Organisation Name 1</td>
+
+									<td class="text-muted">Health</td>
+
+									<td class="text-muted">Basic</td>
+
+									<td class="text-muted">Ravneet Tajena</td>
+
+									<td class="text-muted">9891253526</td>
+
+									<td class="text-muted">4</td>
+
+									<td class="text-muted">Feb, 09th 2021</td>
+
+									<td class="text-muted"><span class="status is-active green">Active</span></td>
+
+									<td class="text-muted"><a href="view-client.html" class="btn btn-icon" title="View"><img src="images/view-icon.svg" alt="View"></a></td>
+
+								</tr>
+
+								<tr>
+
+									<td>Organisation Name 1</td>
+
+									<td class="text-muted">Health</td>
+
+									<td class="text-muted">Priority</td>
+
+									<td class="text-muted">Ravneet Tajena</td>
+
+									<td class="text-muted">9891253526</td>
+
+									<td class="text-muted">4</td>
+
+									<td class="text-muted">Feb, 09th 2021</td>
+
+									<td class="text-muted"><span class="status is-inactive red">Inactive</span></td>
+
+									<td class="text-muted"><a href="view-client.html" class="btn btn-icon" title="View"><img src="images/view-icon.svg" alt="View"></a></td>
+
+								</tr>
+
+								<tr>
+
+									<td>Organisation Name 1</td>
+
+									<td class="text-muted">Health</td>
+
+									<td class="text-muted">Advanced</td>
+
+									<td class="text-muted">Ravneet Tajena</td>
+
+									<td class="text-muted">9891253526</td>
+
+									<td class="text-muted">8</td>
+
+									<td class="text-muted">Feb, 09th 2021</td>
+
+									<td class="text-muted"><span class="status is-active green">Active</span></td>
+
+									<td class="text-muted"><a href="view-client.html" class="btn btn-icon" title="View"><img src="images/view-icon.svg" alt="View"></a></td>
+
+								</tr>
+
+								<tr>
+
+									<td>Organisation Name 1</td>
+
+									<td class="text-muted">Health</td>
+
+									<td class="text-muted">Basic</td>
+
+									<td class="text-muted">Ravneet Tajena</td>
+
+									<td class="text-muted">9891253526</td>
+
+									<td class="text-muted">3</td>
+
+									<td class="text-muted">Feb, 09th 2021</td>
+
+									<td class="text-muted"><span class="status is-active green">Active</span></td>
+
+									<td class="text-muted"><a href="view-client.html" class="btn btn-icon" title="View"><img src="images/view-icon.svg" alt="View"></a></td>
+
+								</tr>
+
+								<tr>
+
+									<td>Organisation Name 1</td>
+
+									<td class="text-muted">Travel</td>
+
+									<td class="text-muted">Basic</td>
+
+									<td class="text-muted">Nidhi Verma</td>
+
+									<td class="text-muted">9891253526</td>
+
+									<td class="text-muted">4</td>
+
+									<td class="text-muted">Feb, 09th 2021</td>
+
+									<td class="text-muted"><span class="status is-inactive red">Inactive</span></td>
+
+									<td class="text-muted"><a href="view-client.html" class="btn btn-icon" title="View"><img src="images/view-icon.svg" alt="View"></a></td>
+
+								</tr>
+
+								<tr>
+
+									<td>Organisation Name 1</td>
+
+									<td class="text-muted">Health</td>
+
+									<td class="text-muted">Advanced</td>
+
+									<td class="text-muted">Ravneet Tajena</td>
+
+									<td class="text-muted">9891253526</td>
+
+									<td class="text-muted">3</td>
+
+									<td class="text-muted">Feb, 09th 2021</td>
+
+									<td class="text-muted"><span class="status is-active green">Active</span></td>
+
+									<td class="text-muted"><a href="view-client.html" class="btn btn-icon" title="View"><img src="images/view-icon.svg" alt="View"></a></td>
+
+								</tr>
+
+								
+
+							</tbody>
+
+						</table>
+
+					</div>
+
+					
+
+				</div>
+
+				
+
+				
 
 			</div>
 

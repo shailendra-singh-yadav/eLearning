@@ -59,6 +59,8 @@ class RoleController extends Controller
                  
             }           
         }
+		//echo '<pre>';print_r($permission->toArray());
+		//echo '<pre>';print_r($routes);die;
         
         return view('roles.create',compact('permission','routes'));
     }
@@ -105,6 +107,7 @@ class RoleController extends Controller
         $rolePermissions = Permission::join("role_has_permissions","role_has_permissions.permission_id","=","permissions.id")
             ->where("role_has_permissions.role_id",$id)
             ->get();
+		//echo '<pre>';print_r($rolePermissions->toArray());die;
         $role_routes = RoleRouteRelation::where('role_id',$id)->get();
     
         return view('roles.show',compact('role','rolePermissions','role_routes'));
@@ -183,19 +186,7 @@ class RoleController extends Controller
         }
         
 
-        return redirect()->route('roles.index')
-                        ->with('success','Role updated successfully');
+        return redirect()->route('roles.index')->with('success','Role updated successfully');
     }
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy($id)
-    {
-        DB::table("roles")->where('id',$id)->delete();
-        return redirect()->route('roles.index')
-                        ->with('success','Role deleted successfully');
-    }
+    
 }
