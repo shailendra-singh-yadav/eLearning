@@ -1,0 +1,80 @@
+@extends('layouts.app')
+
+@section('content')
+<div class="dashboard-content">
+
+				<header class="title-head mb-4">
+
+					<h1 class="h4">Edit Role</h1>					
+
+				</header>
+			<form method="post" action="{{ route('roles.update',$role->id) }}" autocomplete="off" >
+			    @method('PATCH')
+				@csrf
+				<div class="bg-white rounded p-4">					
+
+					<div class="row">
+						<div class="col-md-6 form-group">
+							<label for="">{{ __('Name') }}<span class="text-red">*</span></label>
+								
+							<input type="text" class="form-control" id="name" name="name" value="{{ (old('name') ) ? old('name'): $role->name  }} " placeholder="Enter Permission Name">
+							@error('name')
+							<p style="color:red;">{{ $message }}</p>
+							@enderror
+						</div>
+						
+
+					</div>
+					<div class="row">
+						<div class="col-md-6 form-group">
+							<label for="">{{ __('Permission:') }}<span class="text-red">*</span></label>
+							@foreach($permission as $value)
+							<br><br><div class="btn-checkbox d-inline-block">
+							    <input type="checkbox" name="permission[]" value="{{$value->id}}" @if(in_array($value->id, $rolePermissions)) checked="checked" @endif  id="CheckDefine_{{ $value->id }}">
+								<label for="CheckDefine_{{ $value->id }}">&nbsp;{{ $value->name }}&nbsp;</label>
+							</div>
+							@endforeach
+							@error('permission')
+							<p style="color:red;">{{ $message }}</p>
+							@enderror
+						</div>
+						
+						<div class="col-md-6 form-group">
+							<label for="">{{ __('Routes:') }}<span class="text-red">*</span></label>
+							@foreach($routes as $key=>$value)
+							@if($key < 6)
+							@continue
+							@endif 
+							<br><br><div class="btn-checkbox d-inline-block">
+							    <input type="checkbox" name="route_name[]" value="{{$value}}"  id="CheckDefine_route_{{ $value }}" @if(in_array($value, $role_routes)) checked="checked" @endif>
+								<label for="CheckDefine_route_{{ $value }}">&nbsp;{{ $value }}&nbsp;</label>
+							</div>
+							@endforeach
+							@error('route_name')
+							<p style="color:red;">{{ $message }}</p>
+							@enderror
+						</div>
+
+					</div>
+
+					<div class="row row-gap justify-content-center mt-5 mb-4">
+
+						<div class="col-6 col-lg-2 col-md-3">
+
+							<button type="reset" class="btn btn-outline-primary btn-block">Reset</button>
+
+						</div>
+
+						<div class="col-6 col-lg-2 col-md-3">
+
+							<button type="submit" class="btn btn-primary btn-block">Submit</button>
+
+						</div>
+
+					</div>					
+				</div>				
+			</form>
+		</div>
+	
+
+@endsection

@@ -147,6 +147,10 @@
 		</header>
 
 		<nav class="vertical-menu">
+		@php
+			$role_route_array = get_role_routes(Auth::user()->roles()->pluck('id')->toArray());
+								
+		@endphp
 
 			<button class="nav-collapse-btn"><span></span></button>
 
@@ -154,9 +158,9 @@
 
 				<a href="{{ route('home') }}" class="navbar-brand-logo">
 
-					<img src="{{ asset('assets/images/logo.svg') }}" alt="Panasonic">
+					<!---<img src="{{ asset('assets/images/logo.svg') }}" alt="Panasonic">--->
 
-					<span class="navbar-brand-title">QMS</span>
+					<span class="navbar-brand-title">Happy Hours</span>
 
 				 </a>
 
@@ -173,16 +177,29 @@
 						<span class="nav-title">Dashboard</span></a>
 
 					</li>
+					@if(in_array("admin/user",$role_route_array) || in_array("admin/roles",$role_route_array) || in_array("admin/permissions",$role_route_array) || Auth::user()->hasRole('Admin'))
 
 					<li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavOne">
 						<span class="nav-icon"><img src="{{ asset('assets/images/group-nav.svg') }}" alt="User Management"></span>
 						<span class="nav-title">User Management</span></a>						
-						<ul class="sub-menu collapse {{ (request()->is('admin/user*') || request()->is('admin/roles*')) ?'show' : '' }}" id="CollapseNavOne" data-parent="#CollapseNav">
-							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/user*') ) ?'active' : '' }}" href="{{ route('user.index') }}">Users</a></li>
+
+
+						<ul class="sub-menu collapse {{ (request()->is('admin/user*') || request()->is('admin/roles*') || request()->is('admin/permissions*') ) ?'show' : '' }}" id="CollapseNavOne" data-parent="#CollapseNav">
+
+							@if(in_array("admin/user",$role_route_array) || Auth::user()->hasRole('Admin'))
+							  <li class="nav-item"><a class="nav-link {{ (request()->is('admin/user*') ) ?'active' : '' }}" href="{{ route('user.index') }}">Users</a></li>
+							@endif
+							@if(in_array("admin/roles",$role_route_array) || Auth::user()->hasRole('Admin'))
 							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/roles*') ) ?'active' : '' }}" href="{{ route('roles.index') }}">Role</a></li>
-							<li class="nav-item"><a class="nav-link" href="users-permission.html">Permission</a></li>
+							@endif
+							@if(in_array("admin/permissions",$role_route_array) || Auth::user()->hasRole('Admin'))
+							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/permissions*') ) ?'active' : '' }}" href="{{ route('permissions.index') }}">Permission</a></li>
+							@endif
 						</ul>
+
 					</li>
+					@endif
+					@if(in_array("admin/brand",$role_route_array) || Auth::user()->hasRole('Admin'))
 
 					<li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavTwo">
 						<span class="nav-icon"><img src="{{ asset('assets/images/branch-nav.svg') }}" alt="Branch Management"></span>
@@ -192,6 +209,7 @@
 							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/brand*') ) ?'active' : '' }}" href="{{route('brand.create') }}">Add Brand</a></li>
 						</ul>
 					</li>
+					@endif
 
 					<li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavthiree">
 						<span class="nav-icon"><img src="{{ asset('assets/images/branch-nav.svg') }}" alt="Branch Management"></span>
