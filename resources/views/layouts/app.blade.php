@@ -183,7 +183,14 @@
 							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/permissions*') ) ?'active' : '' }}" href="{{ route('permissions.index') }}">Permission</a></li>
 						</ul>
 					</li>
+				</ul>
 
+<<<<<<< HEAD
+=======
+					
+
+
+>>>>>>> fc39e8ea00724b8f969250113021504c8224fc1b
 					<li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavTwo">
 						<span class="nav-icon"><img src="{{ asset('assets/images/branch-nav.svg') }}" alt="Branch Management"></span>
 						<span class="nav-title">Brand Management</span></a>

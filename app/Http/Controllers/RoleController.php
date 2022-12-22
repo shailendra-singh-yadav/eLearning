@@ -75,7 +75,7 @@ class RoleController extends Controller
     {
         $this->validate($request, [
             'name' => 'required|regex:/^[a-zA-Z\s]+$/|max:255|unique:roles,name',
-            'permission' => 'required',
+            'permission' => 'nullable',
         ]);
     
         $role = Role::create(['name' => $request->input('name')]);
@@ -85,14 +85,15 @@ class RoleController extends Controller
         $route_names = $request->input('route_name');       
         $roles = DB::table("roles")->where("name",$rolename)
             ->pluck('id')->first();
-            
-        foreach ($route_names as $value) {
-            $RoleRouteRelation = new RoleRouteRelation;
-            $RoleRouteRelation->role_id = $roles;
-            $RoleRouteRelation->role_name = $rolename;
-            $RoleRouteRelation->route_name = $value;
-            $RoleRouteRelation->save();
-        }
+        if(!empty($route_names)){    
+			foreach ($route_names as $value) {
+				$RoleRouteRelation = new RoleRouteRelation;
+				$RoleRouteRelation->role_id = $roles;
+				$RoleRouteRelation->role_name = $rolename;
+				$RoleRouteRelation->route_name = $value;
+				$RoleRouteRelation->save();
+			}
+		}
         return redirect()->route('roles.index')->with('success','Role created successfully');
     }
     /**
@@ -159,7 +160,7 @@ class RoleController extends Controller
     {
         $this->validate($request, [
             'name' => 'required',
-            'permission' => 'required',
+            'permission' => 'nullable',
         ]);
     
         $role = Role::find($id);
@@ -176,14 +177,15 @@ class RoleController extends Controller
             ->pluck('id')->first();
 
         $result=RoleRouteRelation::where('role_id', $id)->delete();
-            
-        foreach ($route_names as $value) {
-            $RoleRouteRelation = new RoleRouteRelation;
-            $RoleRouteRelation->role_id = $roles;
-            $RoleRouteRelation->role_name = $rolename;
-            $RoleRouteRelation->route_name = $value;
-            $RoleRouteRelation->save();
-        }
+        if(!empty($route_names)){        
+			foreach ($route_names as $value) {
+				$RoleRouteRelation = new RoleRouteRelation;
+				$RoleRouteRelation->role_id = $roles;
+				$RoleRouteRelation->role_name = $rolename;
+				$RoleRouteRelation->route_name = $value;
+				$RoleRouteRelation->save();
+			}
+		}
         
 
         return redirect()->route('roles.index')->with('success','Role updated successfully');
