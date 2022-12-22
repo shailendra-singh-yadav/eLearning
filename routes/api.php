@@ -15,13 +15,17 @@ use App\Http\Controllers\Api\AuthApiController;
 |
 */
 
-Route::controller(AuthApiController::class)->group(function(){
+/*====== Basic Auth ========*/ 
+
+Route::controller(AuthApiController::class)->middleware('basicAuth')->group(function(){
     Route::post('register', 'register');
     Route::post('login', 'login');
 }); 
 
-//Route::post('login', [AuthApiController::class, 'login']);
-     
+
+
+/*====== Auth Token ========*/ 
+
 Route::middleware('auth:sanctum')->group( function () {
     //Route::resource('blogs', BlogController::class);
     Route::post('userlist',[App\Http\Controllers\Api\AuthApiController::class, 'user_list']);
