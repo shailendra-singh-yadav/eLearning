@@ -88,12 +88,6 @@ class BrandController extends Controller
         return redirect()->route('brand.index')->with('success','Brand Update successfully');
     }
 
-    /*public function destroy($id)
-    {
-        $brand = Brand::find($id);
-        $brand->delete();
-        return redirect()->route('brand.index')->with('success','Brand deleted successfully');
-    }*/
     public function show($id)
     {
 
@@ -101,7 +95,8 @@ class BrandController extends Controller
 
     public function destroy($id)
     {
-        //die('sumit');
+        //die('shailu'); 
+        
         $category = Brand::find($id);
         $result=$category->destroy($id);
         return redirect()->route('brand.index')->with('success','Brand deleted successfully');
