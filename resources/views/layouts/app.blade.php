@@ -194,6 +194,7 @@
 					</li>
 			
 
+
 					<li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavthiree">
 						<span class="nav-icon"><img src="{{ asset('assets/images/branch-nav.svg') }}" alt="Categorie Management"></span>
 						<span class="nav-title">Categorie Management</span></a>
@@ -207,6 +208,7 @@
 						<span class="nav-icon"><img src="{{ asset('assets/images/branch-nav.svg') }}" alt="Store"></span>
 						<span class="nav-title">Store</span></a>
 					</li>
+
 
 					
 
