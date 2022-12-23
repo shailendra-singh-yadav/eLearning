@@ -22,11 +22,11 @@ Route::controller(AuthApiController::class)->middleware('basicAuth')->group(func
     Route::post('login', 'login');
 }); 
 
-
-
-/*====== Auth Token ========*/ 
+/*====== Auth Token Consumer Api ========*/ 
 
 Route::middleware('auth:sanctum')->group( function () {
     //Route::resource('blogs', BlogController::class);
     Route::post('userlist',[App\Http\Controllers\Api\AuthApiController::class, 'user_list']);
+    Route::post('ageVerification', [App\Http\Controllers\Api\AuthApiController::class, 'ageVerification']);
+
 });

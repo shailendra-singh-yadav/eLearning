@@ -66,7 +66,17 @@ class AuthApiController extends BaseController
         //print_r($blogs);
         return $this->sendResponse($blogs, 'Posts fetched.');
     }
+    public function ageVerification(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'age' => 'required|min:0|max:1',
+        ]);
    
+        if($validator->fails()){
+            return $this->sendError('Error validation', $validator->errors());       
+        }
+   
+    }
     
    
 }
