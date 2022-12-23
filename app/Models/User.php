@@ -22,6 +22,17 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
+        'mobile_no',
+        'mobile_verified_at',
+        'age_verified_at',
+        'user_image',
+        'fcm_token',
+        'device_id',
+        'device_type',
+        'ip_address',
+        'status',
+        'created_by'
     ];
 
     /**

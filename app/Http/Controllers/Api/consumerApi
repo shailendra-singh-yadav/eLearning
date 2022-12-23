@@ -1,0 +1,51 @@
+Project Name: HappyHours 
+Api dev URL: http://15.207.51.198/happyhours/api/  
+Basic Auth Details:
+Username: happyhours 
+Password: happyhours@123  
+Request Common Header for all Api's:   
+Accept: application/json  
+Content-Type: application/json 
+
+************************** verifyOtp ******************************
+Api: Login
+Endpoint: verifyOtp
+Method – POST  
+Auth: bearer token 
+Requested Parameters
+{  
+    otp:7880
+    mobile_no:8077769939
+    fcm_token:exjUo9LsTm2nQJekhhfR
+    device_id:12345678
+    device_type:IOS
+    login_type:2    //1=user login 2=technician login
+}
+Response 
+{
+    "success": true,
+    "data": {
+        "api_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIxIiwianRpIjoiOWFmOGM0MmY5NGE5MmRjOWQzYzUwYjM1ODYzZGFhMzI5N2UyODRlMDU1NTA0Njk5YzliZjNhNDcxNDRjNDY4MTM4OGUxM2M3MGY3ODllMDciLCJpYXQiOjE2Njg0MjAyMzkuMzEyMTQxLCJuYmYiOjE2Njg0MjAyMzkuMzEyMTU2LCJleHAiOjE2OTk5NTYyMzkuMjg2NTU3LCJzdWIiOiIxIiwic2NvcGVzIjpbXX0.cZAawJgQYISLMDRVWA-3ynp6eGys0w5XAtDgsJf6w_eanqM2a5-ByXNFzKK5i6CepjWvrbxrx-2yOZUNVoy8GwmCHT5HFZk6GeqBygzsvvNI0twnc2o6D45NVBx_P8sctv4rKn-iQz_PomtG4quf9kiGoN7GF04TwwVcK7Yik0CRg3STbEZ7IPfgsbGMo0CNP_CZisEz0ReWMG_KhY2FFdwONJPRcL8F8twOj1ZnxPQ2Ahh7STLKlZZX7YsfZdZ594k-o_WXVyMNO3GDu5sS48x5Y1bVMHhupNNo9WZ8qq30sD1h7SpdNVn1gmDrecWpZE3-EfUhMzycOm11W-hiqcUDsUHoKFbw6xr5HsrCgPIAH-h38gYK2CR8J6GS9b2DAuSeuOwvqLPjdGoWA2XJCAO8iIusaun8AP7SsD5Yw4KaqdVnDd9X8NQCsveau1h07qQ-sUs2EYOiEnR3vMhBzk2-MH9apM1BW-2uadbvcq8XWq0LISBfrOSnAqeRcxD2niXkSj86002TCSJrl7AS2b31sn_upZ-a_1Gz22e0X_q6urVzlvjkvdxQNzenuv2hpQcqYT5Gj5VfKOJX1BbuJ8V1et5dzdR2UxoZNY2lNRxEP-mlrRrsmrYzEcouHms3Qe0DI81J_wNGlF1e5Ld_sdVWzp4BS_wq6bVt9ZbYsuQ",
+        "is_user_exist": 1,
+        "technician": {
+            "id": 1,
+            "name": "Rachit Kohli",
+            "image": "1665127511_no-image-available.jpg",
+            "phone_number": "8077769939",
+            "categories_id": 1,
+            "services_id": 1,
+            "time_slot": "10:00",
+            "is_month": "1",
+            "about": "<p><strong>Lorem Ipsum</strong>&nbsp;is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&#39;s standard dummy text ever since the 1500s.</p>",
+            "status": "1",
+            "deleted_at": null,
+            "created_at": "2022-10-07T01:55:13.000000Z",
+            "updated_at": "2022-11-14T10:01:31.000000Z",
+            "fcm_token": "exjUo9LsTm2nQJekhhfR",
+            "device_id": "12345678",
+            "device_type": "IOS",
+            "technician_image_url": "https://green-water.s3.ap-south-1.amazonaws.com/technician_images/1665127511_no-image-available.jpg"
+        }
+    },
+    "message": "OTP verified successfully."
+}
