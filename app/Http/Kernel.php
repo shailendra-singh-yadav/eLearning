@@ -67,5 +67,6 @@ class Kernel extends HttpKernel
 		'permission' => \Spatie\Permission\Middlewares\PermissionMiddleware::class,
 		'role_or_permission' => \Spatie\Permission\Middlewares\RoleOrPermissionMiddleware::class,
         'basicAuth' => \App\Http\Middleware\BasicAuthenticate::class,
+        'checkSession' => \App\Http\Middleware\checkSession::class
     ];
 }
