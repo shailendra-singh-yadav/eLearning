@@ -15,6 +15,10 @@ return new class extends Migration
     {
         Schema::create('cities', function (Blueprint $table) {
             $table->id();
+			$table->bigInteger('state_id')->unsigned();
+			$table->string('city_name');
+			$table->enum('status', ['0', '1'])->default('1');
+			$table->softDeletes();
             $table->timestamps();
         });
     }

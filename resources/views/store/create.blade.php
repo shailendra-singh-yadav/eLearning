@@ -59,6 +59,70 @@
 
 						</div>
 						<div class="col-md-6 form-group">
+						<div class="mb-3">
+						  <label for="formFile" class="form-label">Upload Image<span class="text-red">*</span></label>
+						  <input class="form-control" name="user_image" type="file" id="formFile" onchange="readURL(this);">
+						  @error('user_image')
+							<p style="color:red;">{{ $message }}</p>
+						@enderror
+						</div>
+						</div>
+						<div class="col-md-6 col-lg-6">
+                            <div class="form-group">
+								@if(isset($store) && $store->image!='')
+									<img id="images" class="img-thumbnail" src="{{Storage::disk('s3')->url('resturants_images/' . $store->image)}}" style="width: 150px; max-height: 150px;">
+								@else
+                                <img id="images" class="img-thumbnail" src="#" style="width: 150px; max-height: 150px; display: none;">
+								@endif
+                            </div>
+                        </div>
+						<div class="col-md-6 form-group">
+                           <label for="">{{ __('State') }}<span class="text-red">*</span></label>
+							
+							<select class="form-control selectpicker"  data-live-search="true"  title="Select Pincode">
+								<option value="php">PHP</option>  
+								<option value="javascript">JavaScript</option>  
+								<option value="java">Java</option>  
+								<option value="sql">SQL</option>  
+								<option value="jquery">Jquery</option>  
+								<option value=".net">.Net</option>  
+							</select>  
+							@error('status')
+							   <p style="color:red;">{{ $message }}</p>
+							@enderror
+						</div>
+						<div class="col-md-6 form-group">
+                           <label for="">{{ __('City') }}<span class="text-red">*</span></label>
+							
+							<select class="form-control selectpicker" data-live-search="true" title="Select Pincode">
+								<option value="php">PHP</option>  
+								<option value="javascript">JavaScript</option>  
+								<option value="java">Java</option>  
+								<option value="sql">SQL</option>  
+								<option value="jquery">Jquery</option>  
+								<option value=".net">.Net</option>  
+							</select>  
+							@error('status')
+							   <p style="color:red;">{{ $message }}</p>
+							@enderror
+						</div>
+						<div class="col-md-6 form-group">
+                           <label for="">{{ __('Pincode') }}<span class="text-red">*</span></label>
+							
+							<select class="form-control selectpicker" multiple data-live-search="true" data-actions-box="true" title="Select Pincode">
+								<option value="php">PHP</option>  
+								<option value="javascript">JavaScript</option>  
+								<option value="java">Java</option>  
+								<option value="sql">SQL</option>  
+								<option value="jquery">Jquery</option>  
+								<option value=".net">.Net</option>  
+							</select>  
+							@error('status')
+							   <p style="color:red;">{{ $message }}</p>
+							@enderror
+						</div>
+						
+						<div class="col-md-6 form-group">
 
 							<label for="">{{ __('Store Email') }}</label>
 
@@ -120,6 +184,6 @@
 				</div>				
 			</form>
 		</div>
+		
 	
-
 @endsection
