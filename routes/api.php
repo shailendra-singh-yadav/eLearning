@@ -2,7 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\API\AuthApiController;
+use App\Http\Controllers\Api\AuthApiController;
 
 /*
 |--------------------------------------------------------------------------
@@ -15,21 +15,18 @@ use App\Http\Controllers\API\AuthApiController;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
-});
+/*====== Basic Auth ========*/ 
 
-  
-/*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-*/
-  
-Route::post('login', [AuthApiController::class, 'signin']);
-Route::post('register', [AuthApiController::class, 'signup']);
-     
+Route::controller(AuthApiController::class)->middleware('basicAuth')->group(function(){
+    Route::post('register', 'register');
+    Route::post('login', 'login');
+}); 
+
+/*====== Auth Token Consumer Api ========*/ 
+
 Route::middleware('auth:sanctum')->group( function () {
     //Route::resource('blogs', BlogController::class);
     Route::post('userlist',[App\Http\Controllers\Api\AuthApiController::class, 'user_list']);
+    Route::post('ageVerification', [App\Http\Controllers\Api\AuthApiController::class, 'ageVerification']);
+
 });

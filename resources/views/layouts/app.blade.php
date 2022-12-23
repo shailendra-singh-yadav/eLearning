@@ -185,9 +185,9 @@
 					</li>
 				
 					<li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavTwo">
-						<span class="nav-icon"><img src="{{ asset('assets/images/branch-nav.svg') }}" alt="Branch Management"></span>
+						<span class="nav-icon"><img src="{{ asset('assets/images/branch-nav.svg') }}" alt="Brannd Management"></span>
 						<span class="nav-title">Brand Management</span></a>
-						<ul class="sub-menu collapse {{ (request()->is('admin/brand*')|| request()->is('admin/brand*')) ? 'show' : '' }}" id="CollapseNavTwo" data-parent="#CollapseNav">
+						<ul class="sub-menu collapse {{ (request()->is('admin/brand*')) ? 'show' : '' }}" id="CollapseNavTwo" data-parent="#CollapseNav">
 							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/brand*') ) ?'active' : '' }}" href="{{route('brand.index') }}">Brand  List</a></li>
 							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/brand*') ) ?'active' : '' }}" href="{{route('brand.create') }}">Add Brand</a></li>
 						</ul>
@@ -202,16 +202,22 @@
 						</ul>
 					</li>
 
-
-					<li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavThree">
-						<span class="nav-icon"><img src="{{ asset('assets/images/report-nav.svg') }}" alt="Reports"></span>
-						<span class="nav-title">Reports</span></a>
-						<ul class="sub-menu collapse" id="CollapseNavThree" data-parent="#CollapseNav">
-							<li class="nav-item"><a class="nav-link" href="waiting-time.html">Waiting Time</a></li>
-							<li class="nav-item"><a class="nav-link" href="feedback-report.html">Feedback Report</a></li>
-							<li class="nav-item"><a class="nav-link" href="staff-performance.html">Staff Performance</a></li>
+					<li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavthiree">
+						<span class="nav-icon"><img src="{{ asset('assets/images/branch-nav.svg') }}" alt="Categorie Management"></span>
+						<span class="nav-title">Categorie Management</span></a>
+						<ul class="sub-menu collapse {{ (request()->is('admin/Categorie*')) ? 'show' : '' }}" id="CollapseNavthiree" data-parent="#CollapseNav">
+							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/categorie*') ) ?'active' : '' }}" href="#">Categorie List</a></li>
+							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/categorie*') ) ?'active' : '' }}" href="#">Add Categorie</a></li>
 						</ul>
 					</li>
+					
+					<li class="nav-item {{ (request()->is('admin/stores*') ) ?'active' : '' }}"><a href="{{route('stores.index') }}" class="nav-link">
+						<span class="nav-icon"><img src="{{ asset('assets/images/branch-nav.svg') }}" alt="Store"></span>
+						<span class="nav-title">Store</span></a>
+					</li>
+
+
+					
 
 
 				</ul>
@@ -224,6 +230,15 @@
 
 		<script src="{{ asset('assets/js/bootstrap.bundle.min.js') }}"></script>
 		<script src="{{ asset('assets/js/bootstrap-select.min.js') }}"></script>
+	<script >
+	  function confirm_delete(form_id){
+		var r = confirm("Are you sure want to delete record?");
+		if (r == true) {
+            $('#'+form_id).submit();
+        }
+		
+	  }
+	</script>
 
 	</body>
 </html>
