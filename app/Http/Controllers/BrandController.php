@@ -67,7 +67,7 @@ class BrandController extends Controller
             'image' => 'required',
         ]);
 		
-		$brand = new Brand;
+        $brand=Brand::find($id);
         $brand->brand_name  =  $request->input('brand_name');
         $brand->brand_slug = !empty($request->brand_name) ? Str::slug($request->brand_name) :'';
         $files=$request->file('image');
@@ -95,8 +95,6 @@ class BrandController extends Controller
 
     public function destroy($id)
     {
-        //die('shailu'); 
-        
         $category = Brand::find($id);
         $result=$category->destroy($id);
         return redirect()->route('brand.index')->with('success','Brand deleted successfully');
