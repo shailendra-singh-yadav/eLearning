@@ -63,23 +63,23 @@
      					<div class="col-md-6 form-group">
 							<label for="">Status<span class="text-red">*</span></label>
 							@php
-								$published = '';
-								$draft = ''; 
+								$active = '';
+								$inactive = ''; 
 								if(isset($brand) && $brand->status == '1')
-								  $published = 'selected'; 
+								  $active = 'selected'; 
 								elseif(old('status') == '1')
-								  $published = 'selected'; 
+								  $active = 'selected'; 
 
 								if(isset($brand) && $brand->status == '0')
-								  $draft = 'selected'; 
+								  $inactive = 'selected'; 
 								elseif(old('status') == '0')
-								  $draft = 'selected'; 
+								  $inactive = 'selected'; 
 
 								 
 							@endphp
 							<select name="status" id="status" class="form-control" data-size="8" title="Select Status">
-								<option value="1" {{ $published }} >Published</option>
-								<option value="0" {{ $draft }}>Draft</option>
+								<option value="1" {{ $active }} >Active</option>
+								<option value="0" {{ $inactive }}>Inactive</option>
 							</select>
 						</div>
 					</div>

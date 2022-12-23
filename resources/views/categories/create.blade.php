@@ -90,12 +90,12 @@
 							@php
 								$active = '';
 								$inactive = ''; 
-								if(isset($categorie) && $categorie->status == '1')
+								if(isset($categories) && $categories->status == '1')
 								  $active = 'selected'; 
 								elseif(old('status') == '1')
 								  $active = 'selected'; 
 
-								if(isset($categorie) && $categorie->status == '0')
+								if(isset($categories) && $categories->status == '0')
 								  $inactive = 'selected'; 
 								elseif(old('status') == '0')
 								  $inactive = 'selected'; 

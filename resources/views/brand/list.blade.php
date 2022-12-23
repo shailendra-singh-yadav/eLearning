@@ -98,23 +98,9 @@
 										<!--<button type="button" onclick="location.href='{{ route('brand.destroy',$brand->id) }}';" class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="Delete"><img src="{{ asset('assets/images/delete.svg') }}" alt="Trash Icon"></button>-->
 										<button type="button" onclick="location.href='{{ route('brand.edit',$brand->id) }}';" class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="Edit"><img src="{{ asset('assets/images/edit.svg') }}" alt="Edit Icon"></button>
 								    
-
-										<span class="status is-active green">Active</span>
-										@elseif($brand->status=='0')
-										<span class="status is-inactive red">Inactive</span>
-										@endif  
+										 
 									</td>
-									<td>
 									
-									<form action="{{ route('brand.destroy', $brand->id) }}" method="POST">
-										@method('DELETE')
-										@csrf
-										<button class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="Delete"><img src="{{ asset('assets/images/delete.svg') }}" alt="Trash Icon"></button>
-										<button type="button" onclick="location.href='{{ route('brand.edit',$brand->id) }}';" class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="Edit"><img src="{{ asset('assets/images/edit.svg') }}" alt="Edit Icon"></button>
-								    </form>
-
-
-								</td>
 
 								</tr>
 							@endforeach

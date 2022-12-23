@@ -18,18 +18,15 @@ class CategoryController extends Controller
     {
         
         $brands = Brand::where('status','=','1')->get();
-		$categories = Category::orderBy('id','DESC')->where('status','=','1')->get();
+		$categories = Category::orderBy('id','DESC')->paginate(10);
         return view('categories.list',compact('brands','categories'));
-
-        $categories = Category::where('status','=','1')->paginate(10);
-        return view('categories/list',compact('brands','categories'));
 
     }
 
     public function create()
     {
        $brands = Brand::where('status','=','1')->get();
-       return view('categories/create',compact('brands'));
+       return view('categories.create',compact('brands'));
     }
 
     public function store(Request $request)
@@ -37,7 +34,7 @@ class CategoryController extends Controller
         $request->validate([
             'categories_name'=>'required|unique:categories,categories_name|string|max:255',
             'brand'=>'required|integer',
-            'image' => 'required',
+            'image' => 'required|mimes:jpg,jpeg,png,JPG,JPEG,PNG|max:2048',
             'cate_des' => 'required',
             'status' => 'required',
         ]);
@@ -77,7 +74,7 @@ class CategoryController extends Controller
         $request->validate([
             'categories_name'=>'required|string|max:255',
             'brand'=>'required|integer',
-            'image' => 'required',
+            'image' => 'nullable|mimes:jpg,jpeg,png,JPG,JPEG,PNG|max:2048',
             'cate_des' => 'required',
             'status' => 'required',
         ]);
@@ -99,7 +96,7 @@ class CategoryController extends Controller
 
         $categories->status = $request->status;
         $categories->save();
-        return redirect()->route('category.index')->with('success','Categorie update successfully');
+        return redirect()->route('category.index')->with('success','Category update successfully');
     }
 
 
@@ -130,7 +127,7 @@ class CategoryController extends Controller
         $categories = $categories->paginate(10)->withQueryString();
         $pagination = $categories->appends($search_array);
         $brands = Brand::where('status','=','1')->get();
-        return view('categories/list',compact('categories','brands'));
+        return view('categories.list',compact('categories','brands'));
         
     }
 
@@ -138,7 +135,7 @@ class CategoryController extends Controller
     {
         $categories = Category::find($id);
         $result=$categories->destroy($id);
-        return redirect()->route('category.index')->with('success','deleted update successfully');
+        return redirect()->route('category.index')->with('success','Category Deleted Successfully!');
     }
 
 

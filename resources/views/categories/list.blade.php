@@ -77,27 +77,27 @@
 							@if (!$categories->isEmpty())
 							<tbody class="text-muted">
 							@php $sn=1; @endphp
-							@foreach($categories as $categories)
+							@foreach($categories as $category)
 								<tr>
 									<td>{{ $sn++; }}</td>
-								    <td> {{ $categories->categories_name}}</td>
-									<td> {{ $categories->categories_slug}}</td>
-									<td> {{ $categories->categories_image}}</td>
-									<td> {{ $categories->cate_des}}</td>
+								    <td> {{ $category->categories_name}}</td>
+									<td> {{ $category->categories_slug}}</td>
+									<td> {{ $category->categories_image}}</td>
+									<td> {{ $category->cate_des}}</td>
 									<td> 
-										@if($categories->status=='1')
+										@if($category->status=='1')
 										<span class="status is-active green">Active</span>
-										@elseif($categories->status=='0')
+										@elseif($category->status=='0')
 										<span class="status is-inactive red">Inactive</span>
 										@endif  
 									</td>
 									<td>
-									<form action="{{ route('category.destroy', $categories->id) }}" method="POST">
-										@method('DELETE')
-										@csrf
-										<button class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="Delete"><img src="{{ asset('assets/images/delete.svg') }}" alt="Trash Icon"></button>
-										<button type="button" onclick="location.href='{{ route('category.edit',$categories->id) }}';" class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="Edit"><img src="{{ asset('assets/images/edit.svg') }}" alt="Edit Icon"></button>
-									</form>
+									<a href="{{ route('category.destroy',$category->id)}}"   onclick="confirm_delete('delete-category'); return false;" class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="Delete"><img src="{{ asset('assets/images/delete.svg') }}" alt="Trash Icon"></a>
+										<form id="delete-category" action="{{ route('category.destroy',$category->id) }}"  method="POST" style="display: none;">
+											 @csrf
+											 @method('DELETE')
+										</form>
+									<button type="button" onclick="location.href='{{ route('category.edit',$category->id) }}';" class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="Edit"><img src="{{ asset('assets/images/edit.svg') }}" alt="Edit Icon"></button>
 									
          								
                                     </td>
@@ -112,11 +112,6 @@
 								<p class="no-record mt-3 text-center"> No Record Found</p> 
 							@endif
 						
-
-					
-							<p class="no-record mt-3 text-center"> No Record Found</p> 
-					
-
 					</div>
 
 				</div>
