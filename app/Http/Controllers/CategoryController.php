@@ -16,9 +16,9 @@ class CategoryController extends Controller
 
     public function index()
     {
-       
+        
         $brands = Brand::where('status','=','1')->get();
-        $categories = Category::where('status','=','1')->get();
+        $categories = Category::where('status','=','1')->paginate(10);
         return view('categories/list',compact('brands','categories'));
     }
 
@@ -98,11 +98,45 @@ class CategoryController extends Controller
         return redirect()->route('category.index')->with('success','Categorie update successfully');
     }
 
+
+    public function search(Request $request) {
+
+        $categories = Category::select('categories.*','b.brand_name')
+        ->leftjoin('brands as b','categories.brand_id','=','b.id')
+        ->orderBy('id','DESC');
+        $search_array   = [];
+        $conditions     = [];
+        $paginationArr  = [];
+        if ($request->has('category_name') && $request->get('category_name')!='') {
+            $category_name = $request->get('category_name');
+            $categories = $categories->where('categories.categories_name', 'LIKE', "%{$category_name}%");
+            
+        }
+        if ($request->has('category_slug') && $request->get('category_slug')!='') {
+            $category_slug = $request->get('category_slug');
+            $categories = $categories->where('categories.categories_slug', 'LIKE', "%{$category_slug}%");
+            
+        }
+        if ($request->has('brand') && $request->get('brand')!='') {
+            $brand = $request->get('brand');
+            $categories= $categories->where('b.brand_name', $brand);
+        }
+        //dd($categories); die;
+      
+        $categories = $categories->paginate(10)->withQueryString();
+        $pagination = $categories->appends($search_array);
+        $brands = Brand::where('status','=','1')->get();
+        return view('categories/list',compact('categories','brands'));
+        
+    }
+
     public function destroy($id)
     {
         $categories = Category::find($id);
         $result=$categories->destroy($id);
         return redirect()->route('category.index')->with('success','deleted update successfully');
     }
+
+
 
 }

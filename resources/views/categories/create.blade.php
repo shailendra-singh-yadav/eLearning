@@ -47,29 +47,23 @@
 					  <div class="col-md-6 form-group">
 						<div class="mb-3">
 						  <label for="formFile" class="form-label">Upload Image<span class="text-red">*</span></label>
-						  <input class="form-control" type="file" name="image" id="image" onchange="readURL(this);">
+						  <input type="file" class="form-control " name="image" id="image" value="{{ old('image') }}" onchange="readURL(this);">
 						</div>
+						@error('image')
+                            <p style="color:red;">{{ $message }}</p>
+                            @enderror
 						</div>
 
-						<div class="col-md-6 col-lg-6">
-                            <div class="form-group">
-                                <img id="image" class="img-thumbnail" src="{{old('image')}}" style="width: 150px; max-height: 150px; display: none;">
-                            </div>
-
-                        </div>
-                        <div class="col-md-6 col-lg-6">
-                            <div class="form-group">
-                            @if(isset($categories) && $categories->categories_image!='')
-                                <img id="image" class="img-thumbnail" src="{{Storage::disk('s3')->url('cat_images/'.$categories->image)}}" style="width: 150px; max-height: 150px; ">
-                                @else 
+						<div class="col-md-6 form-group">
+							<div class="mb-3">
+							@if(isset($categories) && $categories->categories_image!='')
+							<img id="images" class="img-thumbnail" src="{{Storage::disk('s3')->url('cat_images/'.$categories->categories_image)}}" style="width: 150px; max-height: 150px;">
+							@else 
                                 <img id="image" class="img-thumbnail" src="#" style="width: 150px; max-height: 150px; display: none;">
                             @endif
-                            @error('image')
-					        <p style="color:red;">{{ $message }}</p>
-						    @enderror
-                            </div>
-
+						</div>
                         </div>
+      
 
 
 					</div>
@@ -141,7 +135,7 @@
 			</form>
 		</div>
 		
-	<script>
+		<script>
     
     var fileTypes = ['jpg','png'];  //acceptable file types
 
@@ -149,7 +143,7 @@
         if (input.files && input.files[0]) {
             // Getting filename
             var fileName = input.files[0].name;
-           // $('.custom-file-label').html(fileName);
+            $('.form-label').html(fileName);
 
             // Getting file extension
             var extension = input.files[0].name.split('.').pop().toLowerCase(),  //file extension from input file
@@ -159,11 +153,11 @@
             if (isSuccess) { //yes
                 var reader = new FileReader();
                 reader.onload = function (e) {
-                   $('#image').attr('src', e.target.result);
+                   $('#images').attr('src', e.target.result);
                 }
 
                 reader.readAsDataURL(input.files[0]);
-                $("#image").css("display", "block");
+                $("#images").css("display", "block");
                 $("#file_error").css("display", "none");
             }
             else { //no
@@ -171,7 +165,7 @@
                 //alert('The interest image must be a file of type: jpeg, png, jpg');
                 $("#file_error").css("display", "block");
                 $('#file_error').text('The  image must be a file of type: png').addClass('text-danger');
-                $("#image").css("display", "none");
+                $("#images").css("display", "none");
             }
         }
     }

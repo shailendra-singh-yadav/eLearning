@@ -18,23 +18,25 @@
 					<header class="title-head  mb-4">
 						<h4 class="mb-0">Search Brand</h4>
 					</header>
-
+					<form method="GET" action="{{ route('brand.search') }}" id="search_brand_form" name="search_brand_form">
+					
 					<div class="row">
 						<div class="col-md-4 form-group">
 							<label for="">Name</label>
-							<input type="text" class="form-control" placeholder="Enter name here">
+							<input type="text" class="form-control" name="brand_name" id="brand_name" placeholder="Enter brand here">
 						</div>
 
 						<div class="col-md-4 form-group">
 							<label for="">Email</label>
-							<input type="text" class="form-control" placeholder="Enter email here">
+							<input type="text" class="form-control" name="brand_slug" id="brand_slug" placeholder="Enter slug here">
 						</div>
 
 						<div class="col-md-4 form-group">
-							<label for="role">Role</label>
-							<select name="role" id="role" class="form-control" data-size="8" title="Select Role">
+							<label for="status">Status</label>
+							<select name="status" id="status" class="form-control" data-size="8" title="Select status">
 								<option value="">Select Role</option>
-								<option value="">fff</option>
+								<option value="1">Active</option>
+								<option value="0">Inactive</option>
 							</select>
 						</div>
 					</div>
@@ -48,7 +50,7 @@
 						</div>
 					</div>
 				</div>
-
+             </form>
 				
 
 				
@@ -81,9 +83,9 @@
 									<td> <img src="{{ Storage::disk('s3')->url('brand_images/'.$brand->image)}}" height="50" width="50"></td>
      								<td> 
 										@if($brand->status=='1')
-											<span>Active</span>
+										<span class="status is-active green">Active</span>
 										@elseif($brand->status=='0')
-											<span>Inactive</span>
+										<span class="status is-inactive red">Inactive</span>
 										@endif  
 									</td>
 									<td>
@@ -91,11 +93,10 @@
 									<form action="{{ route('brand.destroy', $brand->id) }}" method="POST">
 										@method('DELETE')
 										@csrf
-										<button class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="Delete"><img src="{{ asset('assets/images/delete.svg') }}" alt="Trash Icon"></button></form>
+										<button class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="Delete"><img src="{{ asset('assets/images/delete.svg') }}" alt="Trash Icon"></button>
+										<button type="button" onclick="location.href='{{ route('brand.edit',$brand->id) }}';" class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="Edit"><img src="{{ asset('assets/images/edit.svg') }}" alt="Edit Icon"></button>
+								    </form>
 
-								    <!--<button type="button" onclick="location.href='{{ route('brand.destroy',$brand->id) }}';" class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="Delete"><img src="{{ asset('assets/images/delete.svg') }}" alt="Trash Icon"></button>-->
-									<button type="button" onclick="location.href='{{ route('brand.edit',$brand->id) }}';" class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="Edit"><img src="{{ asset('assets/images/edit.svg') }}" alt="Edit Icon"></button>
-								    
 								</td>
 
 								</tr>
