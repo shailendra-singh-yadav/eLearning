@@ -195,21 +195,14 @@
 			
 					<li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavthiree">
 						<span class="nav-icon"><img src="{{ asset('assets/images/branch-nav.svg') }}" alt="Branch Management"></span>
-						<span class="nav-title">Categorie Management</span></a>
-						<ul class="sub-menu collapse {{ (request()->is('admin/categories*')|| request()->is('admin/categories*')) ? 'show' : '' }}" id="CollapseNavthiree" data-parent="#CollapseNav">
-							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/categories*') ) ? 'active' : '' }}" href="{{route ('categories.index')}}">Categorie List</a></li>
-							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/categories*') ) ?'active' : '' }}" href="{{route('categories.create')}}">Add Categorie</a></li>
+						<span class="nav-title">Category Management</span></a>
+						<ul class="sub-menu collapse {{ (request()->is('admin/category*')|| request()->is('admin/category*')) ? 'show' : '' }}" id="CollapseNavthiree" data-parent="#CollapseNav">
+							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/category*') ) ? 'active' : '' }}" href="{{route ('category.index')}}">Category List</a></li>
+							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/category*') ) ?'active' : '' }}" href="{{route('category.create')}}">Add Category</a></li>
 						</ul>
 					</li>
 
-					<li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavthiree">
-						<span class="nav-icon"><img src="{{ asset('assets/images/branch-nav.svg') }}" alt="Categorie Management"></span>
-						<span class="nav-title">Categorie Management</span></a>
-						<ul class="sub-menu collapse {{ (request()->is('admin/Categorie*')) ? 'show' : '' }}" id="CollapseNavthiree" data-parent="#CollapseNav">
-							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/categorie*') ) ?'active' : '' }}" href="#">Categorie List</a></li>
-							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/categorie*') ) ?'active' : '' }}" href="#">Add Categorie</a></li>
-						</ul>
-					</li>
+
 					
 					<li class="nav-item {{ (request()->is('admin/stores*') ) ?'active' : '' }}"><a href="{{route('stores.index') }}" class="nav-link">
 						<span class="nav-icon"><img src="{{ asset('assets/images/branch-nav.svg') }}" alt="Store"></span>

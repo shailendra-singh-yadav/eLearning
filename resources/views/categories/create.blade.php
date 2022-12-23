@@ -4,9 +4,9 @@
 <div class="dashboard-content">
 
 				<header class="title-head mb-4">
-					<h1 class="h4">Add Categories</h1>					
+					<h1 class="h4">Add Category</h1>					
 				</header>
-			<form method="post" action="{{ isset($categories) ? route('categories.update', $categories->id) : route('categories.store') }}" enctype="multipart/form-data" id="categories_form">
+			<form method="post" action="{{ isset($categories) ? route('category.update', $categories->id) : route('category.store') }}" enctype="multipart/form-data" id="categories_form">
 			  @if(isset($categories))
 			    @method('PATCH') 
 			  @else
@@ -18,8 +18,8 @@
 					<div class="row">
 
 						<div class="col-md-6 form-group">
-							<label for="">Categorie Name<span class="text-red">*</span></label>
-							<input type="text" class="form-control" id="categories_name" name="categories_name" value="{{ isset($categories) ? $categories->categories_name : old('categories_name') }}" placeholder="Enter Categorie name here">
+							<label for="">Category Name<span class="text-red">*</span></label>
+							<input type="text" class="form-control" id="categories_name" name="categories_name" value="{{ isset($categories) ? $categories->categories_name : old('categories_name') }}" placeholder="Enter Category name here">
 							@error('categories_name')
 							<p style="color:red;">{{ $message }}</p>
 							@enderror
@@ -31,7 +31,7 @@
      						<select name="brand" id="brand" class="form-control" data-size="8" title="Select brand">
 							    <option value="">Select Brand</option>
 								@foreach($brands as $brand)
-								<option value="{{$brand->id }} {{ (old('brand') == $brand->id || isset($categories) && $categories->id == $brand->id) ? 'selected' : ''}}">{{($brand->brand_name)}}</option>
+								<option value="{{$brand->id }}" {{ (old('brand') == $brand->id || isset($categories) && $categories->id == $brand->id) ? 'selected' : ''}}>{{($brand->brand_name)}}</option>
 								@endforeach
 							</select>
 
@@ -44,9 +44,7 @@
 					</div>
 
 					<div class="row">
-
-					    <div class="col-md-6 form-group">
-						<div class="col-md-6 form-group">
+					  <div class="col-md-6 form-group">
 						<div class="mb-3">
 						  <label for="formFile" class="form-label">Upload Image<span class="text-red">*</span></label>
 						  <input class="form-control" type="file" name="image" id="image" onchange="readURL(this);">
@@ -59,12 +57,10 @@
                             </div>
 
                         </div>
-
-
                         <div class="col-md-6 col-lg-6">
                             <div class="form-group">
-                            @if(isset($brand) && $brand->image!='')
-                                <img id="image" class="img-thumbnail" src="{{Storage::disk('s3')->url('brand_images/'.$brand->image)}}" style="width: 150px; max-height: 150px;">
+                            @if(isset($categories) && $categories->categories_image!='')
+                                <img id="image" class="img-thumbnail" src="{{Storage::disk('s3')->url('cat_images/'.$categories->image)}}" style="width: 150px; max-height: 150px; ">
                                 @else 
                                 <img id="image" class="img-thumbnail" src="#" style="width: 150px; max-height: 150px; display: none;">
                             @endif
@@ -74,19 +70,26 @@
                             </div>
 
                         </div>
-						</div>
 
 
-						<div class="col-md-6 form-group">
-							<label for="">Description<span class="text-red">*</span></label>
-							<textarea type="text" class="form-control" id="cate_des" name="cate_des" value="" placeholder="Enter description"></textarea>
-							@error('cate_des')
-							<p style="color:red;">{{ $message }}</p>
-							@enderror
-						</div>
 					</div>
 
 					<div class="row">						
+
+
+
+					<div class="col-md-6 form-group">
+							<label for="">Description<span class="text-red">*</span></label>
+								@isset($categories)
+								<textarea id="cate_des" class="form-control" name="cate_des" 
+								rows="4" required>{{$categories->cate_des}}</textarea>
+								@else
+								<textarea id="cate_des" class="form-control" name="cate_des" rows="4"></textarea>
+								@endIf
+								@error('cate_des')
+							<p style="color:red;">{{ $message }}</p>
+							@enderror
+						</div>
 
 						<div class="col-md-6 form-group">
     						<label for="">Status<span class="text-red">*</span></label>
@@ -156,11 +159,11 @@
             if (isSuccess) { //yes
                 var reader = new FileReader();
                 reader.onload = function (e) {
-                   $('#images').attr('src', e.target.result);
+                   $('#image').attr('src', e.target.result);
                 }
 
                 reader.readAsDataURL(input.files[0]);
-                $("#images").css("display", "block");
+                $("#image").css("display", "block");
                 $("#file_error").css("display", "none");
             }
             else { //no
@@ -168,7 +171,7 @@
                 //alert('The interest image must be a file of type: jpeg, png, jpg');
                 $("#file_error").css("display", "block");
                 $('#file_error').text('The  image must be a file of type: png').addClass('text-danger');
-                $("#images").css("display", "none");
+                $("#image").css("display", "none");
             }
         }
     }
