@@ -19,8 +19,10 @@ return new class extends Migration
             $table->string('store_name');
 			$table->string('address');
             $table->string('mobile_no');
-			$table->string('latitude');
-            $table->string('longitude');
+			$table->string('email')->nullable();
+			$table->string('latitude')->nullable();
+            $table->string('longitude')->nullable();
+			$table->enum('status', ['0', '1'])->default('1');
 			$table->softDeletes();
             $table->timestamps();
         });

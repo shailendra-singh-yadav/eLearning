@@ -24,7 +24,11 @@ Route::controller(AuthApiController::class)->middleware('basicAuth')->group(func
 
 
 
+<<<<<<< HEAD
 /*====== Auth Token Consumer Api ========*/ 
+=======
+/*====== Auth Token ========*/ 
+>>>>>>> 75454e3778d78bfec16dfe63aec2f44df383e581
 
 Route::middleware('auth:sanctum')->group( function () {
     //Route::resource('blogs', BlogController::class);
