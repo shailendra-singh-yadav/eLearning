@@ -205,8 +205,8 @@
 
 					
 					<li class="nav-item {{ (request()->is('admin/stores*') ) ?'active' : '' }}"><a href="{{route('stores.index') }}" class="nav-link">
-						<span class="nav-icon"><img src="{{ asset('assets/images/branch-nav.svg') }}" alt="Store"></span>
-						<span class="nav-title">Store</span></a>
+						<span class="nav-icon"><img src="{{ asset('assets/images/branch-nav.svg') }}" alt="Liquor Store Management"></span>
+						<span class="nav-title">Liquor Store Management</span></a>
 					</li>
 
 

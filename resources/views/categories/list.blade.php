@@ -101,24 +101,33 @@
 							@endif
 						</table>
 						
-							<p class="no-record mt-3 text-center"> No Record Found</p> 
+							@if ($categories->isEmpty())
+								<p class="no-record mt-3 text-center"> No Record Found</p> 
+							@endif
 						
 					</div>
 
 				</div>
-				@if($categories->count() > 0 )
+				 @if($categories->count() > 0 )
 				<div class="d-flex mt-5">
-						<div class="list-number">Page 1 of 150</div>
+					<div class="list-number">Page {{ $categories->currentPage() }} of {{ $categories->total() }}</div>
+						@if ($categories->lastPage() > 1)
 							<nav aria-label="Table navigation" class="w-100">
-							<ul class="pagination justify-content-center">							
-								<li class="page-item"><a class="page-link active" href="#">1</a></li>
-								<li class="page-item">
-								<a class="page-link next" href="#">Next</a>
-								</li>
-							</ul>
+								<ul class="pagination justify-content-center">
+									
+									@for ($i = 1; $i <= $categories->lastPage(); $i++)
+										<li class="page-item">
+											<a class=" page-link {{ ($categories->currentPage() == $i) ? ' active' : '' }}" href="{{ $categories->url($i) }}">{{ $i }}</a>
+										</li>
+									@endfor
+									<li class="{{ ($categories->currentPage() == $categories->lastPage()) ? ' disabled' : '' }}  page-item">
+									<a class="page-link next" href="{{ $categories->url($categories->currentPage()+1) }}">Next</a>
+									</li>
+								</ul>
 							</nav>
-				</div>
-                @endif
+						@endif
+					</div>
+				@endif
 				
 
 				

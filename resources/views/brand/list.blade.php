@@ -81,20 +81,19 @@
 									<td> <img src="{{ Storage::disk('s3')->url('brand_images/'.$brand->image)}}" height="50" width="50"></td>
      								<td> 
 										@if($brand->status=='1')
-											<span>Active</span>
+											<span class="status is-active green">Active</span>
 										@elseif($brand->status=='0')
-											<span>Inactive</span>
+											<span class="status is-inactive red">Inactive</span>
 										@endif  
 									</td>
 									<td>
-									
-									<form action="{{ route('brand.destroy', $brand->id) }}" method="POST">
-										@method('DELETE')
-										@csrf
-										<button class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="Delete"><img src="{{ asset('assets/images/delete.svg') }}" alt="Trash Icon"></button></form>
-
-								    <!--<button type="button" onclick="location.href='{{ route('brand.destroy',$brand->id) }}';" class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="Delete"><img src="{{ asset('assets/images/delete.svg') }}" alt="Trash Icon"></button>-->
-									<button type="button" onclick="location.href='{{ route('brand.edit',$brand->id) }}';" class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="Edit"><img src="{{ asset('assets/images/edit.svg') }}" alt="Edit Icon"></button>
+									<a href="{{ route('brand.destroy',$brand->id)}}"   onclick="confirm_delete('delete-brand'); return false;" class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="Delete"><img src="{{ asset('assets/images/delete.svg') }}" alt="Trash Icon"></a>
+										<form id="delete-brand" action="{{ route('brand.destroy',$brand->id) }}"  method="POST" style="display: none;">
+											 @csrf
+											 @method('DELETE')
+										</form>
+										<!--<button type="button" onclick="location.href='{{ route('brand.destroy',$brand->id) }}';" class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="Delete"><img src="{{ asset('assets/images/delete.svg') }}" alt="Trash Icon"></button>-->
+										<button type="button" onclick="location.href='{{ route('brand.edit',$brand->id) }}';" class="btn btn-sm btn-light btn-icon pl-2 pr-2" title="Edit"><img src="{{ asset('assets/images/edit.svg') }}" alt="Edit Icon"></button>
 								    
 								</td>
 
@@ -104,50 +103,34 @@
 					
 						</table>
 						
+							@if ($brands->isEmpty())
 								<p class="no-record mt-3 text-center"> No Record Found</p> 
+							@endif 
 							
 					</div>
 
 				</div>
-
+				 @if($brands->count() > 0 )
 				<div class="d-flex mt-5">
-
-						<div class="list-number">Page 1 of 150</div>
-
-					    <nav aria-label="Table navigation" class="w-100">
-
-						  <ul class="pagination justify-content-center">							
-
-							<li class="page-item"><a class="page-link active" href="#">1</a></li>
-
-							<li class="page-item"><a class="page-link" href="#">2</a></li>
-
-							<li class="page-item"><a class="page-link" href="#">3</a></li>
-
-							<li class="page-item"><a class="page-link" href="#">4</a></li>
-
-							<li class="page-item"><a class="page-link" href="#">5</a></li>
-
-							<li class="page-item"><a class="page-link" href="#">6</a></li>
-
-							<li class="page-item">
-
-							  <a class="page-link next" href="#">Next</a>
-
-							</li>
-
-						  </ul>
-
-						</nav>
-
-
-
+					<div class="list-number">Page {{ $brands->currentPage() }} of {{ $brands->total() }}</div>
+						@if ($brands->lastPage() > 1)
+							<nav aria-label="Table navigation" class="w-100">
+								<ul class="pagination justify-content-center">
+									
+									@for ($i = 1; $i <= $brands->lastPage(); $i++)
+										<li class="page-item">
+											<a class=" page-link {{ ($brands->currentPage() == $i) ? ' active' : '' }}" href="{{ $brands->url($i) }}">{{ $i }}</a>
+										</li>
+									@endfor
+									<li class="{{ ($brands->currentPage() == $brands->lastPage()) ? ' disabled' : '' }}  page-item">
+									<a class="page-link next" href="{{ $brands->url($brands->currentPage()+1) }}">Next</a>
+									</li>
+								</ul>
+							</nav>
+						@endif
 					</div>
-
+				@endif
 				
-
-				
-
 			</div>
 
 

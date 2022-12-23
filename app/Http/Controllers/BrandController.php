@@ -17,13 +17,13 @@ class BrandController extends Controller
 
     public function index()
     {
-        $brands = Brand::get();
-        return view('brand/list',compact('brands'));
+        $brands = Brand::orderBy('id','DESC')->paginate(10);
+        return view('brand.list',compact('brands'));
     }
 
     public function create()
     {
-        return view('brand/AddBrand');
+        return view('brand.AddBrand');
     }
 
     public function store(Request $request)

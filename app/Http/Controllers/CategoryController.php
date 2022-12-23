@@ -18,8 +18,8 @@ class CategoryController extends Controller
     {
        
         $brands = Brand::where('status','=','1')->get();
-        $categories = Category::where('status','=','1')->get();
-        return view('categories/list',compact('brands','categories'));
+        $categories = Category::orderBy('id','DESC')->where('status','=','1')->get();
+        return view('categories.list',compact('brands','categories'));
     }
 
     public function create()
