@@ -63,7 +63,7 @@
 
 						<div class="col-6 col-lg-2 col-md-3">
 
-							<button type="reset" class="btn btn-outline-primary btn-block">Reset</button>
+							<button type="button"  onclick="location.href='{{ route('roles.index') }}';" class="btn btn-outline-primary btn-block">Cancel</button>
 
 						</div>
 

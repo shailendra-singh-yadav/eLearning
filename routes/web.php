@@ -55,6 +55,10 @@ Route::group(['prefix'=>'admin','middleware' => []],function(){
 	
 });
 
+// -------------------------------- Ajax Route Start --------------------------------
+
+Route::post('get-state-by-city', [App\Http\Controllers\AjaxController::class, 'GetCityByState'])->name('get-state-by-city');
+Route::post('get-city-by-pincode', [App\Http\Controllers\AjaxController::class, 'GetPincodeByCity'])->name('get-city-by-pincode');
 	 
    
 

@@ -5,7 +5,7 @@
 
 				<header class="title-head mb-4">
 
-					<h1 class="h4">Add User</h1>					
+					<h1 class="h4">{{ isset($user) ? 'Edit' : 'Add' }}  User</h1>					
 
 				</header>
 			<form method="post" action="{{ isset($user) ? route('user.update', $user->id) : route('user.store') }}" enctype="multipart/form-data" id="user_form">
@@ -134,7 +134,7 @@
 
 						<div class="col-6 col-lg-2 col-md-3">
 
-							<button type="reset" class="btn btn-outline-primary btn-block">Reset</button>
+							<button type="button" onclick="location.href='{{ route('user.index') }}';" class="btn btn-outline-primary btn-block">Cancel</button>
 
 						</div>
 

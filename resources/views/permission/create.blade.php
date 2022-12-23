@@ -5,7 +5,7 @@
 
 				<header class="title-head mb-4">
 
-					<h1 class="h4">Add Permission</h1>					
+					<h1 class="h4">{{ isset($permission) ? 'Edit' : 'Add'}} Permission</h1>					
 
 				</header>
 			<form method="post" action="{{ isset($permission) ? route('permissions.update', $permission->id) : route('permissions.store') }}" >
