@@ -49,7 +49,9 @@ Route::group(['prefix'=>'admin','middleware' => []],function(){
 		Route::resource('roles', App\Http\Controllers\RoleController::class);
 		Route::resource('permissions', App\Http\Controllers\PermissionController::class);
 		Route::resource('brand', App\Http\Controllers\BrandController::class);
-		Route::resource('category', App\Http\Controllers\CategoryController::class);
+		Route::get('brand/search', [App\Http\Controllers\BrandController::class, 'search'])->name('brand.search');
+		Route::resource('category', App\Http\Controllers\CategoryController::class)->except(['show']);
+		Route::get('category/search',[App\Http\Controllers\CategoryController::class, 'search'])->name('category.search');
 		Route::resource('stores', App\Http\Controllers\StoreController::class);
 	});
 	

@@ -93,6 +93,11 @@ class BrandController extends Controller
 
     }
 
+    public function search(Request $request)
+    {
+        echo 'test';
+    }
+
     public function destroy($id)
     {
         $category = Brand::find($id);
