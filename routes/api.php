@@ -20,6 +20,8 @@ use App\Http\Controllers\Api\AuthApiController;
 Route::controller(AuthApiController::class)->middleware('basicAuth')->group(function(){
     Route::post('register', 'register');
     Route::post('login', 'login');
+    Route::post('sendOtp', 'generateOtp');
+    Route::post('verifyOtp', 'verificationOtp');
 }); 
 
 /*====== Auth Token Consumer Api ========*/ 
