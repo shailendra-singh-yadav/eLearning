@@ -16,11 +16,11 @@
 
 		<meta name="SKYPE_TOOLBAR" content="SKYPE_TOOLBAR_PARSER_COMPATIBLE" />
 
-		<title>Happy Hours | Login</title>
+		<title>E-learing | Login</title>
 
-		<link rel="icon" href="images/favicon.ico">
+		<link rel="icon" href="{{ asset('images/favicon.ico') }}">
 
-		<link rel="shortcut icon" href="images/favicon.ico" type="image/vnd.microsoft.icon"/>
+		<link rel="shortcut icon" href="{{ asset('images/favicon.ico') }}" type="image/vnd.microsoft.icon"/>
 
 		<link rel="preconnect" href="https://fonts.gstatic.com">
 
@@ -42,7 +42,7 @@
 					<div class="w-100 p-3">
 
 						<h4 class="mb-5">WELCOME TO</h4>
-						<h1 class="m-3">Happy Hours</h1>
+						<h1 class="m-3">E-learing Point</h1>
 
 					</div>
 

@@ -18,7 +18,7 @@
 		<!-- CSRF Token -->
 			<meta name="csrf-token" content="{{ csrf_token() }}">
 
-		<title>Happy Hours | Dashboard</title>
+		<title>E-learing | Dashboard</title>
 
 		<link rel="icon" href="{{ asset('assets/images/favicon.ico') }}">
 
@@ -35,15 +35,7 @@
 		<link rel="stylesheet" href="{{ asset('assets/css/bootstrap-datepicker.min.css') }}" type="text/css">	
 
 		<link rel="stylesheet" href="{{ asset('assets/css/style.css') }}" type="text/css">
-
-		<!--[if lt IE 9]>
-
-		<script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-
-		<script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-
-		<![endif]-->
-
+		<script src="https://cdn.ckeditor.com/ckeditor5/35.4.0/classic/ckeditor.js"></script>
 		<script src="https://code.jquery.com/jquery-2.1.1.min.js"></script>		
 
 	</head>
@@ -160,7 +152,7 @@
 
 					<!---<img src="{{ asset('assets/images/logo.svg') }}" alt="Panasonic">--->
 
-					<span class="navbar-brand-title">Happy Hours</span>
+					<span class="navbar-brand-title">E-learing Point</span>
 
 				 </a>
 
@@ -184,21 +176,31 @@
 						</ul>
 					</li>
 				
-					<li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavTwo">
+					<!-- <li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavTwo">
 						<span class="nav-icon"><img src="{{ asset('assets/images/branch-nav.svg') }}" alt="Brannd Management"></span>
 						<span class="nav-title">Brand Management</span></a>
 						<ul class="sub-menu collapse {{ (request()->is('admin/brand*')) ? 'show' : '' }}" id="CollapseNavTwo" data-parent="#CollapseNav">
 							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/brand*') ) ?'active' : '' }}" href="{{route('brand.index') }}">Brand  List</a></li>
 							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/brand*') ) ?'active' : '' }}" href="{{route('brand.create') }}">Add Brand</a></li>
 						</ul>
-					</li>
+					</li> -->
 			
 					<li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavthiree">
 						<span class="nav-icon"><img src="{{ asset('assets/images/branch-nav.svg') }}" alt="Branch Management"></span>
-						<span class="nav-title">Category Management</span></a>
+						<span class="nav-title">Course Category Management</span></a>
 						<ul class="sub-menu collapse {{ (request()->is('admin/category*')|| request()->is('admin/category*')) ? 'show' : '' }}" id="CollapseNavthiree" data-parent="#CollapseNav">
-							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/category*') ) ? 'active' : '' }}" href="{{route ('category.index')}}">Category List</a></li>
-							<li class="nav-item"><a class="nav-link {{ (request()->is('admin/category*') ) ?'active' : '' }}" href="{{route('category.create')}}">Add Category</a></li>
+							<li class="nav-item">
+								<a class="nav-link {{ (request()->is('admin/category*') ) ? 'active' : '' }}" href="{{route ('category.index')}}">Category List</a>
+							</li>
+						</ul>
+					</li>
+					<li class="nav-item"><a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse" data-target="#CollapseNavfour">
+						<span class="nav-icon"><img src="{{ asset('assets/images/branch-nav.svg') }}" alt="Branch Management"></span>
+						<span class="nav-title">Sub Category Management</span></a>
+						<ul class="sub-menu collapse {{ (request()->is('admin/subcategory*')|| request()->is('admin/subcategory*')) ? 'show' : '' }}" id="CollapseNavfour" data-parent="#CollapseNav">
+							<li class="nav-item">
+								<a class="nav-link {{ (request()->is('admin/subcategory*') ) ? 'active' : '' }}" href="{{route ('subcategory.index')}}">Sub Category List</a>
+							</li>
 						</ul>
 					</li>
 
@@ -217,12 +219,15 @@
 			</div>
 		</nav>
 		<!-- End menu items -->
+
+
 		<div class="dashboard">
 			@yield('content')
 		</div>
 
-		<script src="{{ asset('assets/js/bootstrap.bundle.min.js') }}"></script>
-		<script src="{{ asset('assets/js/bootstrap-select.min.js') }}"></script>
+
+	<script src="{{ asset('assets/js/bootstrap.bundle.min.js') }}"></script>
+	<script src="{{ asset('assets/js/bootstrap-select.min.js') }}"></script>
 	<script >
 	  function confirm_delete(form_id){
 		var r = confirm("Are you sure want to delete record?");
@@ -231,6 +236,13 @@
         }
 		
 	  }
+	</script>
+	<script>
+	    ClassicEditor
+	        .create( document.querySelector( '#editor' ) )
+	        .catch( error => {
+	            console.error( error );
+	        } );
 	</script>
 
 	</body>

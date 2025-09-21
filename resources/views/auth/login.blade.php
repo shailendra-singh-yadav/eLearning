@@ -31,7 +31,7 @@
 
 			<div class="d-flex align-items-center">
 
-				<a href="#" class="text-muted medium fgt-pass">Forgot Password?</a>						
+				<a href="#" class="text-muted medium fgt-pass">Forgot Password ?</a>						
 
 				<input type="submit" value="Sign in" class="btn btn-primary ml-auto" >
 

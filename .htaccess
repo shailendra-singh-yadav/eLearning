@@ -1,8 +1,12 @@
 Options +FollowSymLinks -Indexes
 RewriteEngine On
 
+# Redirect Trailing Slashes If Not A Folder...
+
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.*)/$ /$1 [L,R=301]
+
+# Handle Front Controller...
 
 RewriteCond %{REQUEST_URI} !(\.css|\.js|\.png|\.jpg|\.gif|\.svg|\.woff2|\.woff|\.ico|robots\.txt)$ [NC]
 RewriteCond %{REQUEST_FILENAME} !-d
@@ -14,5 +18,6 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_URI} !^/public/
 RewriteRule ^(css|js|images|assets)/(.*)$ public/$1/$2 [L,NC]
 
+# Handle Authorization Header
 RewriteCond %{HTTP:Authorization} .
 RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

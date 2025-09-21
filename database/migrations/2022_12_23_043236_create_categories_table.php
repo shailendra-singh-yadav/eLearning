@@ -15,13 +15,15 @@ return new class extends Migration
     {
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
-            $table->string('categories_name')->nullable();
-            $table->string('categories_slug')->nullable();
-            $table->integer('brand_id')->nullable();
-            $table->string('categories_image')->nullable();
+            $table->string('category_name')->nullable();
+            $table->string('category_slug')->nullable();
+            $table->integer('sequence')->nullable();
+            $table->string('image')->nullable();
+            $table->string('thumbnail')->nullable();
+            $table->bigInteger('rating')->nullable();
+            $table->enum('status', ['0', '1'])->default(1);
+            $table->text('description')->nullable();
             $table->integer('created_by')->nullable();
-            $table->text('cate_des')->nullable();
-            $table->enum('status', ['0', '1'])->default('0');
             $table->softDeletes();
             $table->timestamps();
         });
